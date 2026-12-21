@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Giáng Sinh An Lành - Rạp Xiếc TW 🎄</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-red: #61070A;
+      --star-cream: #F5F2DC;
+      --sage: #6DA06F;
+      --sage-dark: #578559;
+      --cream-card: #FFFDF8;
+      --text-ink: #3E1919;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-red);
+      font-family: 'Quicksand', sans-serif;
+      color: var(--text-ink);
+    }
+
+    /* Nền ảnh 2: đỏ đô + sao kem */
+    .bg-theme-2 {
+      background-color: #61070A;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='%23F5F2DC'%3E%3Cpolygon points='70,12 86,58 135,60 96,90 110,138 70,110 30,138 44,90 5,60 54,58' transform='rotate(-14 70 72)'/%3E%3Cpolygon points='205,135 221,180 268,183 230,212 243,256 205,229 167,256 180,212 142,183 189,180' transform='rotate(18 205 198)'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 260px 260px;
+    }
+
+    /* Nền ảnh 4: kem vàng + sao xanh rêu */
+    .bg-theme-4 {
+      background-color: #F6F3D4;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='%2388A45E' stroke='%235D753B' stroke-width='1.5' stroke-dasharray='3,2'%3E%3Cpolygon points='34,10 39,24 54,24 42,33 46,47 34,38 22,47 26,33 14,24 29,24' transform='rotate(-12 34 28)'/%3E%3Cpolygon points='124,26 128,37 140,37 130,44 134,55 124,48 114,55 118,44 108,37 120,37' transform='rotate(18 124 40)'/%3E%3Cpolygon points='84,84 90,101 108,101 93,112 99,129 84,118 69,129 75,112 60,101 78,101' transform='rotate(-8 84 106)'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 160px 160px;
+    }
+
+    /* Nền ảnh 5: xanh mint + nơ xanh & sao trắng */
+    .bg-theme-5 {
+      background-color: #E8F0E5;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='none' stroke='%239FB596' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M36 32c-5-6-12-4-11 2 1 4 7 4 11 0 4 4 10 4 11 0 1-6-6-8-11-2z'/%3E%3Cpath d='M36 34l-5 10M36 34l5 10'/%3E%3Cpath d='M114 92c-5-6-12-4-11 2 1 4 7 4 11 0 4 4 10 4 11 0 1-6-6-8-11-2z'/%3E%3Cpath d='M114 94l-5 10M114 94l5 10'/%3E%3C/g%3E%3Cg fill='%23FFFFFF'%3E%3Cpolygon points='108,24 110,29 115,29 111,32 112,37 108,34 104,37 105,32 101,29 106,29'/%3E%3Cpolygon points='42,108 44,113 49,113 45,116 46,121 42,118 38,121 39,116 35,113 40,113'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 150px 150px;
+    }
+
+    /* Nền ảnh 6: trắng kem + trái tim đỏ */
+    .bg-theme-6 {
+      background-color: #F7F4EE;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23991B1B' opacity='0.82'%3E%3Cpath d='M26 24c-2-3-6-2-6 1 0 3 6 7 6 7s6-4 6-7c0-3-4-4-6-1z'/%3E%3Cpath d='M86 38c-1.8-2.6-5.2-1.8-5.2.8 0 2.6 5.2 6 5.2 6s5.2-3.4 5.2-6c0-2.6-3.4-3.4-5.2-.8z'/%3E%3Cpath d='M54 90c-2-2.8-5.6-2-5.6.9 0 2.8 5.6 6.5 5.6 6.5s5.6-3.7 5.6-6.5c0-2.9-3.6-3.7-5.6-.9z'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 120px 120px;
+    }
+
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 30;
+      pointer-events: none;
+    }
+
+    #burst-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .burst-icon {
+      position: fixed;
+      user-select: none;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    /* Đĩa CD Spotify */
+    .cd-btn {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 70;
+      width: 54px;
+      height: 54px;
+      border-radius: 999px;
+      border: 2.5px solid #FFFDF8;
+      background: conic-gradient(from 0deg, #161616, #3f3f46, #18181b, #52525b, #161616);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      animation: spinCD 4.5s linear infinite;
+    }
+    .cd-btn.paused {
+      animation-play-state: paused;
+    }
+    .cd-btn::after {
+      content: '';
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #1DB954;
+      border: 3px solid #FFFDF8;
+    }
+    @keyframes spinCD {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Màn hình chuyển tiếp mượt */
+    .screen {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(20px) scale(0.985);
+      transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.48s ease;
+      z-index: 5;
+    }
+    .screen.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+      z-index: 10;
+    }
+    .screen.leaving {
+      opacity: 0;
+      visibility: visible;
+      pointer-events: none;
+      transform: translateY(-16px) scale(0.985);
+      z-index: 8;
+    }
+
+    /* Nút mềm nhẹ, không zoom quá to */
+    .soft-btn {
+      transition: transform 0.16s ease, opacity 0.16s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+    }
+    .soft-btn:active {
+      transform: scale(0.965) !important;
+      opacity: 0.94;
+    }
+
+    /* Hộp quà Trang 1 */
+    .gift-wrap {
+      position: relative;
+      width: 158px;
+      height: 152px;
+      cursor: pointer;
+      animation: giftFloat 2.8s ease-in-out infinite;
+    }
+    @keyframes giftFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .gift-shake {
+      animation: giftShake 0.48s cubic-bezier(0.36, 0.07, 0.19, 0.97) both !important;
+    }
+    @keyframes giftShake {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      15% { transform: translate(-10px, -4px) rotate(-10deg); }
+      30% { transform: translate(11px, 3px) rotate(10deg); }
+      45% { transform: translate(-10px, -3px) rotate(-9deg); }
+      60% { transform: translate(9px, 2px) rotate(8deg); }
+      75% { transform: translate(-5px, -1px) rotate(-4deg); }
+    }
+    .gift-body {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 138px;
+      height: 102px;
+      border-radius: 14px;
+      border: 3px solid #F5F2DC;
+      background: linear-gradient(135deg, #A31016 0%, #61070A 100%);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+    }
+    .gift-body::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 24px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #E8CFA0, #FFF8E1, #D4B46A);
+    }
+    .gift-lid {
+      position: absolute;
+      bottom: 94px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 156px;
+      height: 36px;
+      border-radius: 12px;
+      border: 3px solid #F5F2DC;
+      background: linear-gradient(135deg, #C0141B 0%, #730A0D 100%);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+    }
+    .gift-opened .gift-lid {
+      transform: translateX(-50%) translateY(-120px) rotate(-22deg);
+      opacity: 0;
+    }
+
+    /* Trang 3 stage */
+    #question-stage {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      height: 290px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 24px;
+    }
+    #btn-no, #btn-yes {
+      transition: transform 0.24s ease, left 0.24s ease, top 0.24s ease, opacity 0.25s ease;
+    }
+
+    /* Trang 4 ghép hình 3x3 */
+    .puzzle-tile {
+      border-radius: 9px;
+      border: 1.5px solid #FFFDF8;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.65s ease;
+    }
+    .puzzle-tile.selected {
+      box-shadow: 0 0 0 3px #6DA06F;
+      transform: scale(0.94);
+    }
+    @keyframes fallPiece {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(250px) rotate(28deg); opacity: 0; }
+    }
+    .tile-fall {
+      animation: fallPiece 0.68s cubic-bezier(0.55, 0.085, 0.68, 0.53) forwards;
+      pointer-events: none;
+    }
+
+    /* PIN iPhone */
+    .pin-dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 999px;
+      border: 2px solid #5D753B;
+      background: transparent;
+      transition: background-color 0.15s ease;
+    }
+    .pin-dot.filled {
+      background: #5D753B;
+    }
+    .pin-key {
+      width: 68px;
+      height: 68px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1.5px solid rgba(93, 117, 59, 0.3);
+      color: #3D4F25;
+      font-family: 'Baloo 2', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    @keyframes pinShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-10px); }
+      40% { transform: translateX(10px); }
+      60% { transform: translateX(-8px); }
+      80% { transform: translateX(8px); }
+    }
+    .pin-shake {
+      animation: pinShake 0.4s ease both;
+    }
+
+    /* Trang 5 Tinder */
+    .tinder-card {
+      width: 280px;
+      height: 325px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, #FFFDF8 0%, #F5EDE0 100%);
+      border: 3px solid #D5C0A5;
+      box-shadow: 0 16px 32px rgba(45, 70, 45, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      user-select: none;
+      touch-action: pan-y;
+      cursor: grab;
+      transition: transform 0.25s ease;
+    }
+    .lid-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      background: linear-gradient(135deg, #9B0F15 0%, #61070A 100%);
+      color: #FFFDF8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      touch-action: none;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+    .lid-overlay.open {
+      transform: translateY(-115%) rotate(-8deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow-canvas"></canvas>
+  <div id="burst-layer"></div>
+
+  <!-- Đĩa CD Spotify góc trên bên phải -->
+  <button id="cd-btn" type="button" class="cd-btn soft-btn" title="Bật/tắt quay & mở Spotify" aria-label="Spotify CD"></button>
+
+  <!-- Modal Spotify -->
+  <div id="spotify-modal" class="fixed inset-0 z-[80] bg-black/45 hidden items-center justify-center p-4">
+    <div class="bg-[#FFFDF8] rounded-[26px] p-5 w-full max-w-[340px] border-2 border-[#E6D5C3] shadow-2xl text-center">
+      <div class="text-3xl mb-1">💿🎄</div>
+      <h3 class="font-['Baloo_2'] font-extrabold text-xl text-[#61070A]">Nhạc Giáng Sinh Spotify</h3>
+      <p class="text-xs text-[#6E4D4D] font-semibold mb-3">Bạn có thể chỉnh link Spotify riêng tại đây</p>
+      <input id="spotify-link-input" type="url" value="https://open.spotify.com/playlist/37i9dQZF1DX0Yxoavh5qJV"
+             class="w-full rounded-xl border border-[#DFC5C5] px-3 py-2 text-xs font-medium mb-3 focus:outline-none" />
+      <div class="flex gap-2">
+        <a id="spotify-open-link" href="https://open.spotify.com/playlist/37i9dQZF1DX0Yxoavh5qJV" target="_blank" rel="noopener noreferrer"
+           class="soft-btn flex-1 bg-[#1DB954] text-white font-bold text-xs py-2.5 rounded-full">Mở Spotify</a>
+        <button id="spotify-close-btn" type="button" class="soft-btn px-4 bg-[#E5D5C5] text-[#4E2E2E] font-bold text-xs py-2.5 rounded-full">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRANG 1 -->
+  <section id="screen-1" class="screen bg-theme-2 active">
+    <div class="text-center mb-5 px-4">
+      <div class="inline-block bg-[#FFFDF8] text-[#61070A] font-bold text-xs px-3.5 py-1 rounded-full shadow mb-3">
+        ✨ MERRY CHRISTMAS ✨
+      </div>
+      <h1 class="font-['Baloo_2'] font-extrabold text-2xl sm:text-[27px] text-[#FFFDF8] drop-shadow">
+        Có một món quà Giáng sinh<br/>nhỏ gửi đến cậu... 🎁
+      </h1>
+    </div>
+
+    <div id="gift-box" class="gift-wrap" role="button" tabindex="0" aria-label="Hộp quà">
+      <div class="gift-lid"></div>
+      <div class="gift-body"></div>
+    </div>
+
+    <div class="mt-6 flex flex-col items-center gap-2">
+      <div id="gift-counter" class="bg-[#6DA06F] text-white font-bold text-sm px-5 py-2.5 rounded-full border-2 border-[#FFFDF8] shadow-lg">
+        Bấm vào hộp quà 3 lần để mở nhé! (0/3)
+      </div>
+      <p id="gift-hint" class="text-[#F5F2DC] text-xs font-semibold">Chạm vào hộp quà đi nàoo 🎄</p>
+    </div>
+  </section>
+
+  <!-- TRANG 2 -->
+  <section id="screen-2" class="screen bg-theme-2">
+    <div class="w-full max-w-[440px] max-h-[calc(100dvh-42px)] bg-[#FFFDF8] rounded-[28px] border-[3px] border-[#F3E5D0] shadow-2xl flex flex-col overflow-hidden">
+      <div id="letter-scroll" class="overflow-y-auto px-6 py-7 text-left">
+        <div class="text-center mb-5">
+          <h2 class="font-['Baloo_2'] font-extrabold text-[25px] text-[#61070A] leading-tight">
+            CHỜ XÍU📢<br/>NHỚ ĐỌC HẾT NHAA🥹
+          </h2>
+        </div>
+        <div class="space-y-3.5 text-[0.97rem] leading-relaxed">
+          <p class="font-bold text-[#61070A]">Dear: Rạp Xiếc TW</p>
+          <p>Xin chàoo</p>
+          <p>Tớ là Manh aka Minh Anh, trước tiên, mong mọi người có một chiếc Giáng sinh thật an lành và hạnh phúc. Mong hôm nay mọi thứ đều chậm lại và thật dịu dàng với mọi ngườiii💛🧡</p>
+          <p>Minh Anh tạo web này tặng mọi người, chỉ mong mọi người sẽ cảm thấy vui khi đọc từng bức thư mà chính tay Minh Anh viết nhaa😼😼</p>
+          <p>Nói sao nhỉ??? dù không còn là thành viên trong gia đình mình nữa, nhưng tui mong tui và mọi người vẫn còn có thể gặp nhau dù là ở một hoàn cảnh khác để có thể đồng hành với nhau lâu hơn mức hai năm này👉🏻👈🏻</p>
+          <p>Người viết tâm thư này đã khóc… Bởi vì tui nhớ mọi người lắmm🫀 tui rất muốn đồng hành với mọi người thật lâu nhưng tui không có kiên nhẫn nữa… (CON NGƯỜI TỒI TỆ LÀ MINH ANH) nên là mọi người phải đồng hành với nhau thật lâu đó nha😤</p>
+          <p>Cũng đến Giáng sinh rồi, mùa này rất dễ bị bệnh nên hãy mặc áo ấm thật ấm, ăn no ngủ đủ để không bị ốm đó nhaa😡(ốm là t qua nhà từng đứa t kí đầu) phải thật FaSHioN để còn bá khí hơn tui chớ😏</p>
+          <p>Đây chỉ là những tâm thư nho nhỏ từ một người bạn đã coi các thành viên trong đây là một phần ký ức, hãy tìm tên mình và đọc nhaa, và… hãy giữ một tâm thế thật thoải mái và vui vẻ để đọc nhaaa🥹 (hăm biết có ai khóc hăm n-nhưng mà đừng khóc n-nha☹️)</p>
+          <p class="font-bold text-[#61070A]">Minh Anh thương mọi người ạa</p>
+          <p class="text-right font-bold italic text-[#61070A]">for Minh Anh.</p>
+        </div>
+        <div class="mt-6 pt-4 border-t-2 border-dashed border-[#E8D5C4] text-center">
+          <button id="btn-to-3" type="button" class="soft-btn bg-[#6DA06F] hover:bg-[#578559] text-white font-bold text-base px-9 py-3 rounded-full shadow-md border-2 border-white">
+            Tiếp theo ✨
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRANG 3 -->
+  <section id="screen-3" class="screen bg-theme-2">
+    <div class="w-full max-w-[360px] bg-[#6DA06F] rounded-[34px] px-6 py-5 shadow-xl text-center mb-3">
+      <h2 class="font-['Baloo_2'] font-extrabold text-[23px] sm:text-[25px] text-white leading-snug">
+        Cục dàng có muốn đọc<br/>thư này hăm đó???
+      </h2>
+    </div>
+    <div id="question-stage">
+      <div id="btn-row" class="flex items-center justify-center gap-5">
+        <button id="btn-yes" type="button" class="soft-btn bg-[#6DA06F] text-white font-['Baloo_2'] font-extrabold text-lg px-7 py-3 rounded-full shadow-lg">
+          DẠ CÓ ẠA
+        </button>
+        <button id="btn-no" type="button" class="soft-btn bg-white text-[#61070A] font-['Baloo_2'] font-extrabold text-lg px-8 py-3 rounded-full shadow-lg">
+          KHÔNG
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRANG 4 -->
+  <section id="screen-4" class="screen bg-theme-4">
+    <div id="puzzle-box" class="w-full max-w-[356px] bg-[#FFFDF8]/95 rounded-[28px] p-5 border-2 border-[#C8D4A8] shadow-xl text-center">
+      <div class="inline-block bg-[#E6EDD3] text-[#4E642F] font-bold text-xs px-3 py-1 rounded-full mb-2">
+        🧩 GHÉP HÌNH 3×3 GIÁNG SINH
+      </div>
+      <h2 class="font-['Baloo_2'] font-extrabold text-xl text-[#4E642F] mb-1">Ghép hình để lấy gợi ý</h2>
+      <p id="puzzle-msg" class="text-xs font-semibold text-[#6F8254] mb-3">Chạm hoặc kéo 2 mảnh để đổi chỗ cho đúng hình ✨</p>
+
+      <div class="relative w-[276px] h-[276px] mx-auto rounded-2xl overflow-hidden bg-[#F2F5E6] border-2 border-[#C8D4A8]">
+        <!-- Lớp gợi ý mật khẩu 0208 ở dưới -->
+        <div id="puzzle-code-layer" class="absolute inset-0 z-10 flex flex-col items-center justify-center p-4 bg-[#FFFDF8]">
+          <span class="text-xs font-bold text-[#6F8254] mb-1">Gợi ý mật khẩu</span>
+          <div class="font-['Baloo_2'] font-extrabold text-5xl text-[#61070A] tracking-[0.14em] mb-3">0208</div>
+          <button id="btn-collect-pin" type="button" class="soft-btn relative z-30 bg-[#6DA06F] text-white font-bold text-sm px-6 py-2.5 rounded-full shadow">
+            Thu thập số 🔑
+          </button>
+        </div>
+        <!-- Lưới 3x3 ở trên -->
+        <div id="puzzle-grid" class="absolute inset-0 grid grid-cols-3 grid-rows-3 gap-1 p-1 z-20"></div>
+      </div>
+
+      <div class="mt-3 flex items-center justify-center gap-4">
+        <button id="btn-puzzle-shuffle" type="button" class="soft-btn text-xs font-bold text-[#5D753B] underline">
+          Đổi tranh / Trộn lại
+        </button>
+        <button id="btn-puzzle-solve" type="button" class="soft-btn text-xs font-bold text-[#61070A] bg-[#F6E6E6] px-3 py-1 rounded-full">
+          Ghép nhanh
+        </button>
+      </div>
+    </div>
+
+    <div id="pin-box" class="hidden w-full max-w-[320px] flex-col items-center text-center">
+      <div class="text-3xl mb-1">🔒</div>
+      <h2 class="font-['Baloo_2'] font-extrabold text-2xl text-[#3D4F25]">Nhập mật khẩu</h2>
+      <p id="pin-msg" class="text-xs font-semibold text-[#6F8254] mb-5">Nhập 4 số vừa thu thập được nha</p>
+      <div id="pin-dots" class="flex gap-4 mb-7">
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+      </div>
+      <div class="grid grid-cols-3 gap-4">
+        <button type="button" class="pin-key soft-btn" data-pin="1">1</button>
+        <button type="button" class="pin-key soft-btn" data-pin="2">2</button>
+        <button type="button" class="pin-key soft-btn" data-pin="3">3</button>
+        <button type="button" class="pin-key soft-btn" data-pin="4">4</button>
+        <button type="button" class="pin-key soft-btn" data-pin="5">5</button>
+        <button type="button" class="pin-key soft-btn" data-pin="6">6</button>
+        <button type="button" class="pin-key soft-btn" data-pin="7">7</button>
+        <button type="button" class="pin-key soft-btn" data-pin="8">8</button>
+        <button type="button" class="pin-key soft-btn" data-pin="9">9</button>
+        <div></div>
+        <button type="button" class="pin-key soft-btn" data-pin="0">0</button>
+        <button type="button" id="pin-clear" class="pin-key soft-btn text-lg">⌫</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRANG 5 -->
+  <section id="screen-5" class="screen bg-theme-5">
+    <div class="text-center mb-3">
+      <div class="inline-block bg-white/85 text-[#4A6B4A] font-bold text-xs px-3.5 py-1 rounded-full mb-1">
+        🎁 QUẸT TÌM HỘP QUÀ CỦA CẬU
+      </div>
+      <h2 class="font-['Baloo_2'] font-extrabold text-2xl text-[#3A5A3A]">Rạp Xiếc TW Gift Deck</h2>
+      <p id="deck-index" class="text-xs font-semibold text-[#5E7C5E]">1 / 12</p>
+    </div>
+
+    <div id="tinder-card" class="tinder-card">
+      <div class="text-6xl mb-3">🎁</div>
+      <div class="text-xs font-bold text-[#4A6B4A] bg-[#6DA06F]/15 px-3 py-1 rounded-full mb-2">Hộp quà Giáng sinh</div>
+      <h3 id="deck-name" class="font-['Baloo_2'] font-extrabold text-3xl text-[#61070A] text-center"></h3>
+      <p class="text-xs text-[#6E8A6E] font-semibold mt-4 text-center leading-relaxed px-2">
+        quẹt trái để quay lại hộp quà trước đó, quẹt phải để chuyển sang hộp quà tiếp theo
+      </p>
+    </div>
+
+    <div class="mt-5 flex items-center gap-3">
+      <button id="btn-prev-gift" type="button" class="soft-btn w-12 h-12 rounded-full bg-white text-[#4A6B4A] font-bold text-lg shadow">◀</button>
+      <button id="btn-open-gift" type="button" class="soft-btn bg-[#6DA06F] text-white font-bold text-sm px-6 py-3 rounded-full shadow-lg">Mở hộp quà 🎀</button>
+      <button id="btn-next-gift" type="button" class="soft-btn w-12 h-12 rounded-full bg-white text-[#4A6B4A] font-bold text-lg shadow">▶</button>
+    </div>
+
+    <!-- Modal hộp quà vuốt nắp lên -->
+    <div id="gift-modal" class="fixed inset-0 z-[75] bg-black/45 hidden items-center justify-center p-4">
+      <div class="relative w-full max-w-[400px] max-h-[86dvh] bg-[#FFFDF8] rounded-[28px] border-2 border-[#E6DAC8] shadow-2xl flex flex-col overflow-hidden">
+        <div id="lid-overlay" class="lid-overlay">
+          <div class="text-5xl mb-2">🎁</div>
+          <h3 id="lid-title" class="font-['Baloo_2'] font-extrabold text-3xl text-[#FFF8E1] mb-2"></h3>
+          <p class="text-xs text-[#F5F2DC] font-semibold mb-4">Vuốt nắp này lên trên để mở thư ⬆️</p>
+          <button id="btn-open-lid" type="button" class="soft-btn bg-[#6DA06F] text-white font-bold text-xs px-5 py-2 rounded-full">Mở nắp ngay ✨</button>
+        </div>
+        <div class="p-6 overflow-y-auto flex-1">
+          <h4 id="modal-letter-title" class="font-['Baloo_2'] font-extrabold text-2xl text-[#61070A] text-center mb-3"></h4>
+          <div id="modal-letter-content" class="text-[0.96rem] leading-relaxed whitespace-pre-line"></div>
+        </div>
+        <div class="p-4 border-t border-dashed border-[#E8D5C4] flex justify-between items-center">
+          <button id="btn-back-deck" type="button" class="soft-btn text-xs font-bold text-[#7A6161] px-3 py-2">← Đổi quà</button>
+          <button id="btn-to-6" type="button" class="soft-btn bg-[#6DA06F] text-white font-extrabold text-sm px-7 py-2.5 rounded-full shadow">Tiếp theo ✨</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRANG 6 -->
+  <section id="screen-6" class="screen bg-theme-6 !p-0">
+    <div class="w-full h-full overflow-y-auto px-4 py-8 flex flex-col items-center">
+      <div class="w-full max-w-[440px]">
+        <div class="text-center mb-4 pt-6">
+          <h2 class="font-['Baloo_2'] font-extrabold text-2xl text-[#61070A]">Gửi tâm thư cho mọi người 💌</h2>
+          <p class="text-xs font-semibold text-[#6E4A4A]">Email dùng để xác thực chỉ chủ nhân mới xoá được thư của mình</p>
+        </div>
+
+        <form id="letter-form" class="bg-[#FFFDF8] rounded-[26px] p-5 border-2 border-[#E6D4D4] shadow mb-6 space-y-3">
+          <input id="sender-name" type="text" required placeholder="Tên của cậu..." class="w-full rounded-xl border border-[#DFC5C5] px-3.5 py-2.5 text-sm focus:outline-none" />
+          <input id="sender-email" type="email" required placeholder="Email xác thực xoá thư..." class="w-full rounded-xl border border-[#DFC5C5] px-3.5 py-2.5 text-sm focus:outline-none" />
+          <textarea id="sender-text" rows="4" required placeholder="Viết tâm thư gửi Rạp Xiếc TW..." class="w-full rounded-xl border border-[#DFC5C5] px-3.5 py-2.5 text-sm focus:outline-none"></textarea>
+          <button type="submit" class="soft-btn w-full bg-[#6DA06F] text-white font-extrabold text-sm py-3 rounded-full shadow">
+            Gửi cho mọi người 💌
+          </button>
+          <p id="form-note" class="text-center text-xs font-bold text-[#4E642F] min-h-[16px]"></p>
+        </form>
+
+        <div id="letters-list" class="space-y-3 mb-8"></div>
+
+        <!-- Liên hệ Minh Anh -->
+        <div class="bg-[#FFFDF8] rounded-[28px] p-6 border-2 border-[#F0C8D4] shadow text-center mb-8">
+          <h3 class="font-['Baloo_2'] font-extrabold text-xl text-[#61070A] mb-4">
+            NHỚ THÌ NHẮN MINH ANH NHAA
+          </h3>
+          <div class="flex flex-col gap-3">
+            <a href="https://www.facebook.com/share/1Cosm5Mb3Q/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"
+               class="soft-btn flex items-center justify-center gap-3 bg-[#FFF1F7] border border-[#F9A8D4] text-[#BE185D] font-bold py-3 px-5 rounded-full shadow-sm">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="#F472B6" aria-hidden="true">
+                <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/>
+              </svg>
+              <span>minh anh</span>
+            </a>
+            <a href="https://www.instagram.com/tmha.08?fqnt=MTgyb2M3M3FyN2ltcA==" target="_blank" rel="noopener noreferrer"
+               class="soft-btn flex items-center justify-center gap-3 bg-gradient-to-r from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white font-bold py-3 px-5 rounded-full shadow-sm">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
+              </svg>
+              <span>Minh Anh</span>
+            </a>
+            <a href="https://www.tiktok.com/@tmaj.ah?_r=1&_t=ZS-9CPsbd9ZOqs" target="_blank" rel="noopener noreferrer"
+               class="soft-btn flex items-center justify-center gap-3 bg-[#18181B] text-white font-bold py-3 px-5 rounded-full shadow-sm">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+              </svg>
+              <span>tmaj.ah</span>
+            </a>
+            <a href="https://www.tiktok.com/@langiuoii?_r=1&_t=ZS-9CPsevqe4cG" target="_blank" rel="noopener noreferrer"
+               class="soft-btn flex items-center justify-center gap-3 bg-[#18181B] text-white font-bold py-3 px-5 rounded-full shadow-sm">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+              </svg>
+              <span>langiuoii</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="text-center pb-6">
+          <button id="btn-restart" type="button" class="soft-btn bg-white text-[#61070A] font-bold text-xs px-5 py-2.5 rounded-full border border-[#DFC5C5]">
+            Xem lại từ đầu 🎁
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Tuyết rơi canvas
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas.getContext('2d');
+    let flakes = [];
+    function initSnow() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      flakes = Array.from({ length: 65 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 3 + 1.2,
+        sy: Math.random() * 1.1 + 0.45,
+        sx: (Math.random() - 0.5) * 0.6,
+        a: Math.random() * 0.5 + 0.35
+      }));
+    }
+    function renderSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const f of flakes) {
+        f.y += f.sy;
+        f.x += f.sx;
+        if (f.y > canvas.height + 6) { f.y = -6; f.x = Math.random() * canvas.width; }
+        if (f.x > canvas.width + 6) f.x = -6;
+        if (f.x < -6) f.x = canvas.width + 6;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255,255,255,${f.a})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(renderSnow);
+    }
+    window.addEventListener('resize', initSnow);
+
+    // Bắn icon Giáng sinh
+    const burstLayer = document.getElementById('burst-layer');
+    const icons = ['❄️', '🎄', '🎁', '✨', '🔔', '🎀'];
+    function spawnBurst(x, y, count = 10, spread = 65) {
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'burst-icon';
+        el.textContent = icons[i % icons.length];
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        el.style.fontSize = `${Math.random() * 10 + 16}px`;
+        burstLayer.appendChild(el);
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+        const dist = Math.random() * spread + 35;
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist - 25;
+        el.animate([
+          { transform: 'translate(-50%,-50%) scale(0.5)', opacity: 1 },
+          { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1.05)`, opacity: 0.9, offset: 0.6 },
+          { transform: `translate(calc(-50% + ${dx * 1.15}px), calc(-50% + ${dy + 55}px)) scale(0.6)`, opacity: 0 }
+        ], { duration: 720, easing: 'cubic-bezier(0.16,0.84,0.44,1)', fill: 'forwards' });
+        setTimeout(() => el.remove(), 780);
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('button, a.soft-btn');
+      if (btn) {
+        const r = btn.getBoundingClientRect();
+        spawnBurst(e.clientX || r.left + r.width / 2, e.clientY || r.top + r.height / 2, 8, 52);
+      }
+    });
+
+    // Chuyển màn hình
+    let currentScreen = 1;
+    function goScreen(num) {
+      if (num === currentScreen) return;
+      const oldEl = document.getElementById(`screen-${currentScreen}`);
+      const newEl = document.getElementById(`screen-${num}`);
+      if (oldEl) {
+        oldEl.classList.remove('active');
+        oldEl.classList.add('leaving');
+        setTimeout(() => oldEl.classList.remove('leaving'), 500);
+      }
+      if (newEl) {
+        newEl.classList.remove('leaving');
+        void newEl.offsetWidth;
+        newEl.classList.add('active');
+      }
+      currentScreen = num;
+      if (num === 2) document.getElementById('letter-scroll').scrollTop = 0;
+      if (num === 4) setupPuzzle();
+    }
+
+    // Đĩa CD Spotify
+    const cdBtn = document.getElementById('cd-btn');
+    const spotifyModal = document.getElementById('spotify-modal');
+    const spotifyInput = document.getElementById('spotify-link-input');
+    const spotifyOpenLink = document.getElementById('spotify-open-link');
+    cdBtn.addEventListener('click', () => {
+      cdBtn.classList.toggle('paused');
+      spotifyModal.classList.remove('hidden');
+      spotifyModal.classList.add('flex');
+    });
+    spotifyInput.addEventListener('input', () => {
+      spotifyOpenLink.href = spotifyInput.value.trim() || 'https://open.spotify.com';
+    });
+    document.getElementById('spotify-close-btn').addEventListener('click', () => {
+      spotifyModal.classList.add('hidden');
+      spotifyModal.classList.remove('flex');
+    });
+
+    // Trang 1: Hộp quà 3 lần
+    const giftBox = document.getElementById('gift-box');
+    const giftCounter = document.getElementById('gift-counter');
+    const giftHint = document.getElementById('gift-hint');
+    let giftClicks = 0;
+    let giftDone = false;
+    giftBox.addEventListener('click', (e) => {
+      if (giftDone) return;
+      giftClicks++;
+      const r = giftBox.getBoundingClientRect();
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height / 2;
+      giftBox.classList.remove('gift-shake');
+      void giftBox.offsetWidth;
+      giftBox.classList.add('gift-shake');
+
+      if (giftClicks < 3) {
+        giftCounter.textContent = `Bấm vào hộp quà 3 lần để mở nhé! (${giftClicks}/3)`;
+        giftHint.textContent = giftClicks === 1 ? 'Thêm 2 cái nữa nè! ✨' : 'Sắp mở được rồi đóoo! 🎅';
+        spawnBurst(e.clientX || cx, e.clientY || cy, 10, 65);
+      } else {
+        giftDone = true;
+        giftCounter.textContent = 'Bấm vào hộp quà 3 lần để mở nhé! (3/3)';
+        giftHint.textContent = 'Mở quà thành công rồi! 🎉';
+        giftBox.classList.add('gift-opened');
+        spawnBurst(cx, cy, 34, 155);
+        setTimeout(() => goScreen(2), 1050);
+      }
+    });
+
+    document.getElementById('btn-to-3').addEventListener('click', () => goScreen(3));
+
+    // Trang 3: Nút KHÔNG né 6 lần
+    const stage = document.getElementById('question-stage');
+    const btnYes = document.getElementById('btn-yes');
+    const btnNo = document.getElementById('btn-no');
+    let dodges = 0;
+    const noScales = [1, 0.9, 0.82, 0.74, 0.66, 0.58, 0.4];
+    const yesScales = [1, 1.07, 1.14, 1.21, 1.28, 1.35, 1.42];
+
+    btnNo.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (dodges >= 6) return;
+      dodges++;
+      btnYes.style.transform = `scale(${yesScales[dodges]})`;
+      if (dodges >= 6) {
+        btnNo.style.opacity = '0';
+        btnNo.style.pointerEvents = 'none';
+        setTimeout(() => { btnNo.style.display = 'none'; }, 240);
+        return;
+      }
+      if (btnNo.parentElement !== stage) {
+        stage.appendChild(btnNo);
+        btnNo.style.position = 'absolute';
+      }
+      btnNo.style.transform = `scale(${noScales[dodges]})`;
+      const pad = 12;
+      const maxL = Math.max(pad, stage.clientWidth - btnNo.offsetWidth - pad);
+      const maxT = Math.max(pad, stage.clientHeight - btnNo.offsetHeight - pad);
+      btnNo.style.left = `${Math.random() * (maxL - pad) + pad}px`;
+      btnNo.style.top = `${Math.random() * (maxT - pad) + pad}px`;
+    });
+    btnYes.addEventListener('click', () => goScreen(4));
+
+    // Trang 4: Ghép hình 3x3 + PIN 0208
+    const artSvgs = [
+      `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'><rect width='300' height='300' fill='#DCEEDB'/><circle cx='150' cy='48' r='18' fill='#F7C948'/><polygon points='150,55 78,155 222,155' fill='#2E6F40'/><polygon points='150,112 62,225 238,225' fill='#3B824E'/><rect x='132' y='225' width='36' height='48' rx='6' fill='#7A4B2A'/></svg>`,
+      `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'><rect width='300' height='300' fill='#E6F2FA'/><circle cx='150' cy='208' r='64' fill='#FFF' stroke='#C6DDF0' stroke-width='5'/><circle cx='150' cy='112' r='44' fill='#FFF' stroke='#C6DDF0' stroke-width='5'/><rect x='114' y='38' width='72' height='32' rx='8' fill='#B91C1C'/><circle cx='134' cy='108' r='6' fill='#333'/><circle cx='166' cy='108' r='6' fill='#333'/></svg>`,
+      `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'><rect width='300' height='300' fill='#FFF0E0'/><ellipse cx='150' cy='175' rx='72' ry='64' fill='#8C5530'/><circle cx='150' cy='188' r='18' fill='#DC2626'/><circle cx='124' cy='156' r='7' fill='#222'/><circle cx='176' cy='156' r='7' fill='#222'/></svg>`
+    ];
+    const puzzleGrid = document.getElementById('puzzle-grid');
+    const puzzleBox = document.getElementById('puzzle-box');
+    const pinBox = document.getElementById('pin-box');
+    let order = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+    let selected = null;
+    let dragFrom = null;
+    let artUrl = '';
+    let solved = false;
+
+    function setupPuzzle() {
+      solved = false;
+      selected = null;
+      dragFrom = null;
+      puzzleGrid.style.pointerEvents = 'auto';
+      puzzleBox.classList.remove('hidden');
+      pinBox.classList.add('hidden');
+      pinBox.classList.remove('flex');
+      document.getElementById('puzzle-msg').textContent = 'Chạm hoặc kéo 2 mảnh để đổi chỗ cho đúng hình ✨';
+      const svg = artSvgs[Math.floor(Math.random() * artSvgs.length)];
+      artUrl = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+      do {
+        order = [0, 1, 2, 3, 4, 5, 6, 7, 8].sort(() => Math.random() - 0.5);
+      } while (order.every((v, i) => v === i));
+      drawTiles();
+    }
+
+    function swapTiles(a, b) {
+      if (a === b || solved) return;
+      [order[a], order[b]] = [order[b], order[a]];
+      selected = null;
+      drawTiles();
+      if (order.every((v, i) => v === i)) {
+        triggerPuzzleSolved();
+      }
+    }
+
+    function triggerPuzzleSolved() {
+      solved = true;
+      document.getElementById('puzzle-msg').textContent = 'Khớp rồi! Đang rơi mảnh lộ số 0208...';
+      const tiles = puzzleGrid.querySelectorAll('.puzzle-tile');
+      tiles.forEach((t, i) => {
+        setTimeout(() => t.classList.add('tile-fall'), 120 + i * 95);
+      });
+      setTimeout(() => {
+        puzzleGrid.style.pointerEvents = 'none';
+        puzzleGrid.style.display = 'none';
+        document.getElementById('puzzle-msg').textContent = 'Bấm "Thu thập số" để qua màn hình mật khẩu nha!';
+      }, 120 + tiles.length * 95 + 500);
+    }
+
+    function drawTiles() {
+      puzzleGrid.style.display = 'grid';
+      puzzleGrid.innerHTML = '';
+      order.forEach((piece, idx) => {
+        const tile = document.createElement('div');
+        tile.className = 'puzzle-tile w-full h-full';
+        tile.draggable = true;
+        tile.style.backgroundImage = artUrl;
+        tile.style.backgroundSize = '300% 300%';
+        tile.style.backgroundPosition = `${(piece % 3) * 50}% ${Math.floor(piece / 3) * 50}%`;
+        if (selected === idx) tile.classList.add('selected');
+
+        tile.addEventListener('dragstart', () => { dragFrom = idx; });
+        tile.addEventListener('dragover', (e) => e.preventDefault());
+        tile.addEventListener('drop', (e) => {
+          e.preventDefault();
+          if (dragFrom !== null) swapTiles(dragFrom, idx);
+          dragFrom = null;
+        });
+
+        tile.addEventListener('click', () => {
+          if (solved) return;
+          if (selected === null) { selected = idx; drawTiles(); }
+          else if (selected === idx) { selected = null; drawTiles(); }
+          else swapTiles(selected, idx);
+        });
+        puzzleGrid.appendChild(tile);
+      });
+    }
+
+    document.getElementById('btn-puzzle-shuffle').addEventListener('click', setupPuzzle);
+    document.getElementById('btn-puzzle-solve').addEventListener('click', () => {
+      if (solved) return;
+      order = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+      drawTiles();
+      triggerPuzzleSolved();
+    });
+
+    document.getElementById('btn-collect-pin').addEventListener('click', () => {
+      puzzleBox.classList.add('hidden');
+      pinBox.classList.remove('hidden');
+      pinBox.classList.add('flex');
+      pinInput = '';
+      document.getElementById('pin-msg').textContent = 'Nhập 4 số vừa thu thập được nha';
+      updateDots();
+    });
+
+    let pinInput = '';
+    const dots = document.querySelectorAll('.pin-dot');
+    function updateDots() {
+      dots.forEach((d, i) => d.classList.toggle('filled', i < pinInput.length));
+    }
+    document.querySelectorAll('[data-pin]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (pinInput.length >= 4) return;
+        pinInput += btn.dataset.pin;
+        updateDots();
+        if (pinInput.length === 4) {
+          if (pinInput === '0208') {
+            spawnBurst(window.innerWidth / 2, window.innerHeight / 2, 28, 140);
+            setTimeout(() => goScreen(5), 550);
+          } else {
+            const dotsWrap = document.getElementById('pin-dots');
+            dotsWrap.classList.remove('pin-shake');
+            void dotsWrap.offsetWidth;
+            dotsWrap.classList.add('pin-shake');
+            document.getElementById('pin-msg').textContent = 'Sai mất rồi, nhập lại nha!';
+            setTimeout(() => { pinInput = ''; updateDots(); }, 400);
+          }
+        }
+      });
+    });
+    document.getElementById('pin-clear').addEventListener('click', () => {
+      pinInput = pinInput.slice(0, -1);
+      updateDots();
+    });
+
+    // Trang 5: 12 hộp quà random quẹt kiểu Tinder
+    const gifts = [
+      { name: 'Van Bui', text: 'Em chào Vân nhaaa, em là Minh Anh đâyyy😙😙. Trước tiên, em chúc Vân có một ngày Giáng sinh thật an lànhh và vui vẻ ạaa🫀. Hừm… em ấn tượng nhất ở Vân là Vân rất rất đáng yêu luôn hihi, lúc nào cũng trò chuyện với em và với mọi người và cực kỳ nhẹ nhàng luôn ýyy. Đông sang thật rồiii, đeo chiếc khăn len bồi hồi nhìn ánh sánggg~~😊. Mùa này dễ ốm nên Vân hãy giữ ấm nhaa, ăn no ngủ đủ và đừng để mình bị bệnh đó nhaaaaaa😡😡. Em hăm ở cạnh Vân nữa thoi chứ vẫn biết Vân có ăn hay không đó😤 (em dưới gầm giường á nên Vân cẩn thận)' },
+      { name: 'An Bao', text: 'Giáng sinh này liệu người có đến bên em khôngggg??😋\nChào An ạaa, tui là Minh Anh đâyyyy😁. Trước tiên, chúc An Giáng sinh thật hạnh phúc bên bạn bè và gia đình nhaaa😼😼. Tui ấn tượng ở An là An rất hay lắng nghe mọi người luôn áa, nhiều lúc tui nhắn trên nhóm mà người rep đầu tiên luôn là bà, nhiều khi tui tưởng bà đang đợi tin nhắn từ mọi ngừ để rep hong luôn á🥹. Đông này ở Bắc đang khá lạnh, An nhớ giữ ấm cơ thể, ăn no ngủ đủ và đừng để mình bị bệnh nhenn😊😊. Cuối cấp rùi nên chúc An có một kì thi thật bá khí và đạt được thành tích tốt nhaaa (ĐỖ NGUYỆN VỌNG 1 ĐỂ NHAI BỘ GIÁO DỤC RỘP RỘP😾)' },
+      { name: 'Ngọc Hà', text: 'Chào Hà nhaa, tui là Minh Anh đâyyyy🫶🏻🫶🏻. Trước tiên, chúc Hà có một cái giáng sinh thật ấm áp và có nhiều thật nhiều quà nhennn😽. Tui ấn tượng với Hà vì Hà rất đẹp lun ấ, kiểu vừa đẹp vừa nói chuyện rất đáng iu luôn nề hihi. Và, nếu như Hà đang cố tình làm Manh mê Hà, thì Hà đừng mơ~ vì manh ngại manh không nói đâuu😼😼. Đông rùi á, thời tiết miền bắc lạnh lắm nên yêu cầu cô hãy mặc áo ấm, ăn no ngủ kĩ và không được bỏ bữa để không bị ốm 😤 ốm là cho ăn đònn. Cuối cấp rùiii, Hà phải thi thật tốt nhaa, lụm vội điểm cao về cho tui đó ĐỖ NGUYỆN VỌNG MỘT ĐÓ NHAAAAA😼' },
+      { name: 'Hongg Trangg', text: 'Chào Tranh nhenn, tui là Minh Anh đâyyy😗. Chúc Trang Nô en vui vẻ, có nhiều quà xinh và thật hạnh phúc nhaaa. Tui ấn tượng với Trang vì Trang nói chuyện rất hài luôn á😆, và còn rất là đáng yêu nửaaa😳. Người là nắng bên đờiiii🎶 người sưởi ấm manh rồiii~~ ahaaa🫨. Viettel money kính chào quý khách, hiện tại đang là mùa đông, xin quý khách vui lòng giữ ấm cơ thể, ăn no ngủ đủ để không bị bệnh nhé! cảm ơn quý khách!. Trang cuối cấp rồii, chúc Trang có một kì thi thật tốt và ĐỖ NGUYỆN VỌNG MỘT!! ĐỖ NGUYỆN VỌNG MỘT!! ĐỖ NGUYỆN VỌNG MỘT!! ĐIỀU QUAN TRỌNG PHẢI NHẮC LẠI BA LẦN!!😾😾' },
+      { name: 'Khánh Linh', text: 'Chào Linh nhaaa, tui là Minh Anh đâyyy😸😸. Đầu tiên tui xin gửi đến Linh một lời chúc, chúc Linh giáng sinh an lành và mong hôm nay tất cả đều dịu dàng với Linh thoi ạaa👉🏻👈🏻. Tui ấn tượng với Linh vì Linh rất hay kể chuyện phiếm với mọi người, nhiều khi nói chuyện với Linh, tui còn tưởng tui đang được nói chuyện với một người bạn thân ở ngoài chứ không phải một người bạn qua mạng đâu áa🫂. Đúng là yêu thật rồi🫦 còn không thì hơi phí làyy~ cứ thế lanh quanh lanh quanh lật qua lật lại hai giờ🗣️🗣️. Đông rùi, Linh nhớ phải giữ ấm bản thân, không để bị lạnh, ăn no ngủ kĩ không được bỏ bữa, nàm sao thì nàm, để bị ốm thì đừng nói iu con này 🙌🏻🙌🏻' },
+      { name: 'Thành Nam', text: 'Chào Nam nhaa, tui là Minh Anh đâyyy🙀. Đầu tiên, mong Nam có một ngày Giáng sinh thật nhẹ nhàng và vui vẻ nhaaaa. Tôi và Nam có quá ít thời gian để tiếp xúc😠 nhưng tôi vẫn ấn tượng cách nói chuyện của Nam, nó hài hài mà nó hây hây sao á =)))). Tiếp xúc với Nam rồi mới thấy, thật sự là rất vui luôn á🫣🫣. Nhưng thời gian cho tôi hiểu ra một điều, tôi không phải yêu cô ấy, người tôi yêu chính là Nam🏳️‍🌈🏳️‍🌈. Dỡn dỡn, đông rùi nên Nam nhớ giữ ấm bản thân thật tốt, ăn no ngủ kĩ, đừng để bị ốm đó nhaaa. Sắp thi rùi, chúc Nam thi thật tốt nhaa. Mnf cho Nam thi suôn sẻ, không lăn tăn nèee🍀🍀' },
+      { name: 'Thuwp Iem', text: 'Hello ní nha, ní bán tui cái bồn càu😁😁. Trước tiên, chúc Thư có một cái giáng sinh nhận được nhiều lời khen, có thật nhiều cơ hội và nhiều quà nhennn. Tui ấn tượng với Thư là Thư nói chuyện rất hài luôn á, kiểu cứ thấy Thư là tui bắt đầu cười rôi chứ không cần biết bà chuẩn bị nói gì hết hihi. Manh ngồi nơi đây như người say mong Thư về😳 Đêm dài lê thê Thư giờ nơi đâu🥹? Sao ngày trôi lâu mong chờ tiêng yêu😤? Bởi vì manh cực kỳ yêu Thư🫣🫣. Mong quý cô giữ ấm cơ thể, ăn no ngủ đủ và không để mình bị ốm đau bệnh tật!🫦 Chúc Thư thi thật tốt, lấy được điểm cao về thì mình ib thầm kín nhé🥵' },
+      { name: 'Mỳ Dâu Tây', text: 'Chào Giang nhaaa, Minh Anh đâyyy😣😣. Mong rằng ánh sáng của mùa Giáng sinh sẽ dẫn lối cho những khởi đầu mới tươi đẹp của Giang nhaaa😳. Tui ấn tượng với Giang vì Giang là người rất dịu dàng luôn á, phải nói là rất hiếm khi tui gặp được một người có tính nữ cao như vậy luôn ýyy🫣🫣. Làm sao giải mã được đây tình yêu¿¿🤔 Giang đến một ngày đầy nắng🌞🌞 mang theo mình nụ cười say đắm👰🏻‍♀️👰🏻‍♀️ Làm sao giải mã được đây tình yêu 🤷🏻‍♀️ Một hai ngày dài trôi mãiii~ Tuần qua rồi chờ Giang tớiii👩🏼‍🐰‍👩🏻. Đông đến rùiii, Giang nhớ phải giữ ấm bản thân nhaa, không để bị lạnh, ăn no ngủ kĩ để không bị bệnh nhaaa🙆🏼‍♀️🙆🏼‍♀️. Mong Giang có một kì thi thật suôn sẻ và đạt được thành tính tốt nèee🙇🏻‍♀️' },
+      { name: 'Ngọcc Ngaan', text: 'Chào Ngân nhaa, Minh Anh đâyyy👏🏻👏🏻. Chúc Ngân tìm thấy sự bình yên trong chính tâm hồn mình giữa những ngày bận rộn nhất năm nhaaa👥. Tui ấn tượng ở Ngân là Ngân rất hay kể chuyện cho tui nghe luônn, và còn hay bàn bạc về những chuyện khác nữaaa🤞🏻🤞🏻, nhiều khi nói chuyện với Ngân, tui cứ ngỡ là chúng ta phải quen nhau rất lâu rùi áaa😽😽. Lúc bối rối Manh nơi đây đang bơ vơ chờ đợi mãiii😴 vì dương như manh đã fall in love mất rồi🤧 một ngày 24 giờ sao lại trôi thật lâu quá trờiii~ I’m fall in luv w u😪😪 chẳng thể ngừng lói iuuu😵‍💫 sao hôm nay lạ lùng théeee🤔. Mùa này lạnh lắm đóo, Ngân nhớ phải giữ ấm cơ thể nhaa, ăn no ngủ kĩ để không ốm nèe. Cuối cấp rồi nên phải thi thật tốt để đỗ nguyện vọng một đó nhee, LÀ NGUYỆN VỌNG MỘT ĐÓ😤' },
+      { name: 'HN Truc Linh', text: 'Chào Linh nhaa, tui là Minh Anh đâyyy👩🏼‍🐰‍👩🏻. Noel này chúc Linh luôn được vây quanh bởi những điều dịu dàng, những người thương mến và một trái tim ấm áp nhaaa🙇🏻‍♀️. Tui ấn tượng Linh là bỏi vì Linh rất hay rủ tụi tui đu trend luôn ă, với cả rất hay làm trò để cho nhóm vui hơnn😽😽 nói chuyện với Linh lúc nào cũng có cảm giác thoải mái hết aaa🤧🤧. Saranghe, saranghe, simple luv girll🫣. Lạc vào đồng cỏ xanhh☘️🍀 Thiên thần vai có cánh👼👼 Cây lá thì có cành🌳, Linh thì phải có manh😳😳 thấy nụ cười Linh nhu mì😋 manh như điện đứt cầu chì 😖 Loé lên một tia lửaaaa 🔥🔥 tia lửa mém cầu kỳy~🙂‍↔️. Đông rùiii, yêu cầu cô phải biết giữ ấm, không để mình bị lạnh, ăn no ngủ kĩ để không bị bệnh đó nhaaa😣. Chúc Linh thi tốt, all môn trên điểm 8 nhaaa🫢' },
+      { name: 'Ri Ju', text: 'Chào Nguyên nhaaa, tui là Minh Anh đâyyyy😶‍🌫️. Giáng sinh về rồi, mong mọi muộn phiền của năm cũ đều dừng lại ngoài cửa, nhường chỗ cho may mắn và tiếng cười nhennn🤭🤭. Tui ấn tượng nhất với Nguyên ở chỗ Nguyên rất đáng yêu luôn áaa😳😳 hay tạo tiếng cười nèe, tui nói chuyện với Nguyên cảm thấy rất vui luôn, cảm giác vui khó tả lắm ýy 🥲. Nguyên nói Nguyên say manh rồi oh really😵‍💫 Nguyên nói Nguyên thấy manh ngọt như milk tea 🧋😋 tim của manh lung lay vì Nguyên cứ khen 🤧💓 mà chớ vội quá vì ta đã quen lâuu🥺🥺. Ojou sama, cũng đã đến giờ mùa giữ ấm rồi😬 em lại không chịu giữ ấm đấy à??? nếu mà em không chịu giữ ấm, ăn no ngủ kĩ thì… sức khoẻ của em sẽ không ổn đâu😮‍💨 nếu mà em không chịu giữ ấm thìiii… TÔI SẼ NHẢY ĐẤY😡💃🏻💃🏻. yade yade.. em có giữ ấm hay không thì bảo!!🤬. Chúc Nguyên thi thật tốt nhaaa, phải đạt được hoa điểm tốt đóo🍀🍀' },
+      { name: 'Bảo Hiền', text: 'Chào Hiền nhaaa, tui là Minh Anh đâyyy😳. Merry Christmas! Mong rằng mùa đông năm nay sẽ thật dịu dàng với Hiền, từ thời tiết cho đến những điều nhỏ nhặt mỗi ngàyyy🥺. Tui ấn tượng với Hiền lắm luôn ý, vì mấy lúc rủ chơi game lúc nào Hiền cũng chơi với tui hết trơnn (mặc dù tôy ẩm ương lắm hihi)😓 mấy lúc đu trend play tui toàn kiếm Hiền thui đóo🫣🫣 Hiền nói chuyện cũng dễ thương, edit rất hay nửaaa🫢. Manh rất nhớ Hiền, chẳng thể ngủ ngon🫩 Nằm đây đếm cừu 🐑 một ngàn con mất rồiii🤧 ai đó thương tình mang Hiền lại gần Manh vớiiii…😭😭. Mùa đông rồi nhe, ai đó tự giác giữ ấm bản thân, ăn no ngủ đủ để không bị cảm đi đó nghe😒😒 (cố tình nhắc) nhớ đó nghe😏. Chúc Hiền thi thật tốt nhaaa, cuối cấp rùi nên mong Hiền đỗ NV 1 đóo🍀🍀' }
+    ];
+    let deck = [...gifts].sort(() => Math.random() - 0.5);
+    let deckIdx = 0;
+    const tinderCard = document.getElementById('tinder-card');
+    const deckName = document.getElementById('deck-name');
+    const deckIndex = document.getElementById('deck-index');
+
+    function renderDeck() {
+      deckName.textContent = deck[deckIdx].name;
+      deckIndex.textContent = `${deckIdx + 1} / ${deck.length}`;
+      tinderCard.style.transform = '';
+    }
+    function moveDeck(d) {
+      deckIdx = (deckIdx + d + deck.length) % deck.length;
+      renderDeck();
+    }
+    document.getElementById('btn-prev-gift').addEventListener('click', () => moveDeck(-1));
+    document.getElementById('btn-next-gift').addEventListener('click', () => moveDeck(1));
+
+    let sx = 0, dx = 0, drag = false;
+    tinderCard.addEventListener('pointerdown', (e) => { drag = true; sx = e.clientX; });
+    window.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      dx = e.clientX - sx;
+      tinderCard.style.transform = `translateX(${dx}px) rotate(${dx * 0.05}deg)`;
+    });
+    window.addEventListener('pointerup', () => {
+      if (!drag) return;
+      drag = false;
+      if (dx < -65) moveDeck(-1);
+      else if (dx > 65) moveDeck(1);
+      else tinderCard.style.transform = '';
+      dx = 0;
+    });
+
+    // Modal nắp hộp quà
+    const giftModal = document.getElementById('gift-modal');
+    const lidOverlay = document.getElementById('lid-overlay');
+    document.getElementById('btn-open-gift').addEventListener('click', () => {
+      const g = deck[deckIdx];
+      document.getElementById('lid-title').textContent = g.name;
+      document.getElementById('modal-letter-title').textContent = `Gửi ${g.name} 💛`;
+      document.getElementById('modal-letter-content').textContent = g.text;
+      lidOverlay.classList.remove('open');
+      giftModal.classList.remove('hidden');
+      giftModal.classList.add('flex');
+    });
+    function revealLid() {
+      lidOverlay.classList.add('open');
+      spawnBurst(window.innerWidth / 2, window.innerHeight / 2, 22, 120);
+    }
+    document.getElementById('btn-open-lid').addEventListener('click', revealLid);
+    let ly = 0;
+    lidOverlay.addEventListener('pointerdown', (e) => { ly = e.clientY; });
+    lidOverlay.addEventListener('pointerup', (e) => { if (ly - e.clientY > 40) revealLid(); });
+    document.getElementById('btn-back-deck').addEventListener('click', () => {
+      giftModal.classList.add('hidden');
+      giftModal.classList.remove('flex');
+    });
+    document.getElementById('btn-to-6').addEventListener('click', () => {
+      giftModal.classList.add('hidden');
+      giftModal.classList.remove('flex');
+      goScreen(6);
+    });
+
+    // Trang 6: Tâm thư localStorage + xoá theo email
+    const STORAGE_KEY = 'rap_xiec_tw_letters_v1';
+    const lettersList = document.getElementById('letters-list');
+    const senderEmail = document.getElementById('sender-email');
+    const formNote = document.getElementById('form-note');
+
+    function loadLetters() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { return []; }
+    }
+    function saveLetters(arr) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+    }
+    function renderLetters() {
+      const items = loadLetters();
+      const myEmail = senderEmail.value.trim().toLowerCase();
+      lettersList.innerHTML = '';
+      if (!items.length) {
+        lettersList.innerHTML = '<div class="text-center text-xs text-[#7D6060] bg-white/80 rounded-2xl p-4">Chưa có tâm thư nào, gửi lời đầu tiên nha ✨</div>';
+        return;
+      }
+      items.forEach((it) => {
+        const card = document.createElement('div');
+        card.className = 'bg-[#FFFDF8] rounded-2xl p-4 border border-[#E6D4D4] shadow-sm';
+        const canDel = myEmail && myEmail === it.email;
+        card.innerHTML = `
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-bold text-[#61070A]">💌 ${it.name.replace(/</g, '&lt;')}</span>
+            ${canDel ? `<button type="button" data-id="${it.id}" class="btn-del text-xs font-bold text-white bg-[#B91C1C] px-2.5 py-1 rounded-full">Xoá</button>` : ''}
+          </div>
+          <p class="text-sm whitespace-pre-line">${it.text.replace(/</g, '&lt;')}</p>
+        `;
+        lettersList.appendChild(card);
+      });
+      lettersList.querySelectorAll('.btn-del').forEach((b) => {
+        b.addEventListener('click', () => {
+          const next = loadLetters().filter((x) => x.id !== b.dataset.id);
+          saveLetters(next);
+          renderLetters();
+        });
+      });
+    }
+
+    senderEmail.addEventListener('input', renderLetters);
+    document.getElementById('letter-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('sender-name').value.trim();
+      const email = senderEmail.value.trim().toLowerCase();
+      const text = document.getElementById('sender-text').value.trim();
+      if (!name || !email || !text) return;
+      const items = loadLetters();
+      items.unshift({ id: String(Date.now()), name, email, text });
+      saveLetters(items);
+      document.getElementById('sender-text').value = '';
+      formNote.textContent = 'Đã gửi tâm thư rồi nè! 🎄';
+      setTimeout(() => { formNote.textContent = ''; }, 2400);
+      renderLetters();
+    });
+
+    // Reset
+    document.getElementById('btn-restart').addEventListener('click', () => {
+      giftClicks = 0; giftDone = false;
+      giftBox.classList.remove('gift-opened', 'gift-shake');
+      giftCounter.textContent = 'Bấm vào hộp quà 3 lần để mở nhé! (0/3)';
+      giftHint.textContent = 'Chạm vào hộp quà đi nàoo 🎄';
+      dodges = 0; btnYes.style.transform = '';
+      const row = document.getElementById('btn-row');
+      if (btnNo.parentElement !== row) row.appendChild(btnNo);
+      btnNo.style.cssText = '';
+      deck = [...gifts].sort(() => Math.random() - 0.5);
+      deckIdx = 0;
+      renderDeck();
+      goScreen(1);
+    });
+
+    window.addEventListener('load', () => {
+      initSnow();
+      renderSnow();
+      renderDeck();
+      renderLetters();
+    });
+  </script>
+</body>
+</html>
