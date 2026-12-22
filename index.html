@@ -600,24 +600,13 @@
       <span class="deco-item" style="bottom:20%;right:5%;animation-delay:1s;">🎁</span>
       <span class="deco-item" style="bottom:8%;left:6%;animation-delay:1.4s;">🔔</span>
     </div>
-    <div class="relative z-10 w-full h-full overflow-y-auto px-4 py-8 flex flex-col items-center">
+    <div class="relative z-10 w-full h-full overflow-y-auto px-4 py-8 flex flex-col items-center justify-center">
       <div class="w-full max-w-[440px]">
-        <div class="text-center mb-4 pt-6">
-          <h2 class="font-['Baloo_2'] font-extrabold text-2xl text-[#61070A]">Gửi tâm thư cho mọi người 💌</h2>
-          <p class="text-xs font-semibold text-[#6E4A4A]">Email dùng để xác thực chỉ chủ nhân mới xoá được thư của mình</p>
+        <div class="bg-[#FFFDF8] rounded-[28px] p-7 border-2 border-[#E6D4D4] shadow text-center mb-6">
+          <h2 class="font-['Baloo_2'] font-extrabold text-2xl text-[#61070A] leading-snug">
+            CẢM ƠN MỌI NGƯỜI ĐÃ ĐỌC HẾT TÂM THƯ NHAA💓
+          </h2>
         </div>
-
-        <form id="letter-form" class="bg-[#FFFDF8] rounded-[26px] p-5 border-2 border-[#E6D4D4] shadow mb-6 space-y-3">
-          <input id="sender-name" type="text" required placeholder="Tên của cậu..." class="w-full rounded-xl border border-[#DFC5C5] px-3.5 py-2.5 text-sm focus:outline-none" />
-          <input id="sender-email" type="email" required placeholder="Email xác thực xoá thư..." class="w-full rounded-xl border border-[#DFC5C5] px-3.5 py-2.5 text-sm focus:outline-none" />
-          <textarea id="sender-text" rows="4" required placeholder="Viết tâm thư gửi Rạp Xiếc TW..." class="w-full rounded-xl border border-[#DFC5C5] px-3.5 py-2.5 text-sm focus:outline-none"></textarea>
-          <button type="submit" class="soft-btn w-full bg-[#6DA06F] text-white font-extrabold text-sm py-3 rounded-full shadow">
-            Gửi cho mọi người 💌
-          </button>
-          <p id="form-note" class="text-center text-xs font-bold text-[#4E642F] min-h-[16px]"></p>
-        </form>
-
-        <div id="letters-list" class="space-y-3 mb-8"></div>
 
         <!-- Liên hệ Minh Anh -->
         <div class="bg-[#FFFDF8] rounded-[28px] p-6 border-2 border-[#F0C8D4] shadow text-center mb-8">
@@ -751,7 +740,6 @@
       currentScreen = num;
       if (num === 2) document.getElementById('letter-scroll').scrollTop = 0;
       if (num === 4) setupPuzzle();
-      if (num === 6) renderLetters();
     }
 
     // Đĩa CD Spotify
@@ -1048,236 +1036,6 @@
       goScreen(6);
     });
 
-    // Trang 6: Tâm thư chung (Supabase -> Kho chung qua mạng -> fallback localStorage)
-    const SUPABASE_URL = 'https://llqbbsroqvgmncqpmcq.supabase.co'; //[span_0](start_span)[span_0](end_span)
-    const SUPABASE_ANON_KEY = 'sb_publishable_8Ry4y42ylxdfjpz2DFNTVQ_c4jdoCEp';
-    const USE_SUPABASE = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
-
-    // Kho chung mặc định qua mạng (dùng khi chưa cấu hình Supabase để Safari & Chrome cùng thấy)
-    const SHARED_ROOM = 'rap-xiec-tw-noel-2026';
-    const SHARED_API_BASE = 'https://kvdb.me/api/v1';
-
-    const STORAGE_KEY = 'rap_xiec_tw_letters_v1';
-    const lettersList = document.getElementById('letters-list');
-    const senderEmail = document.getElementById('sender-email');
-    const formNote = document.getElementById('form-note');
-
-    async function hashEmail(email) {
-      const norm = email.trim().toLowerCase();
-      if (window.crypto && window.crypto.subtle) {
-        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(norm));
-        return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
-      }
-      return norm;
-    }
-
-    function loadLocalLetters() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { return []; }
-    }
-    function saveLocalLetters(arr) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
-    }
-
-    function getSharedBucketKey() {
-      const base = window.location.origin && window.location.origin !== 'null'
-        ? `${window.location.origin}${window.location.pathname}`
-        : SHARED_ROOM;
-      let h = 0;
-      for (let i = 0; i < base.length; i++) {
-        h = ((h << 5) - h + base.charCodeAt(i)) | 0;
-      }
-      return `${SHARED_ROOM}-${Math.abs(h)}`;
-    }
-
-    async function readSharedLetters() {
-      const key = getSharedBucketKey();
-      const res = await fetch(`${SHARED_API_BASE}/${key}/letters.json`, { cache: 'no-store' });
-      if (res.status === 404) return [];
-      if (!res.ok) throw new Error('Shared sync unavailable');
-      const data = await res.json();
-      return Array.isArray(data) ? data : [];
-    }
-
-    async function writeSharedLetters(items) {
-      const key = getSharedBucketKey();
-      const res = await fetch(`${SHARED_API_BASE}/${key}/letters.json`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(items)
-      });
-      if (!res.ok) throw new Error('Shared write failed');
-    }
-
-    let syncMode = USE_SUPABASE ? 'supabase' : 'shared';
-
-    async function fetchAllLetters() {
-      if (USE_SUPABASE) {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/letters?select=id,name,email_hash,text,created_at&order=created_at.desc`, {
-          headers: {
-            apikey: SUPABASE_ANON_KEY,
-            Authorization: `Bearer ${SUPABASE_ANON_KEY}`
-          }
-        });
-        if (!res.ok) throw new Error('Không tải được tâm thư chung');
-        syncMode = 'supabase';
-        return res.json();
-      }
-      try {
-        const shared = await readSharedLetters();
-        syncMode = 'shared';
-        saveLocalLetters(shared);
-        return shared;
-      } catch {
-        syncMode = 'local';
-        return loadLocalLetters();
-      }
-    }
-
-    async function createLetter(payload) {
-      if (USE_SUPABASE) {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/letters`, {
-          method: 'POST',
-          headers: {
-            apikey: SUPABASE_ANON_KEY,
-            Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-            'Content-Type': 'application/json',
-            Prefer: 'return=minimal'
-          },
-          body: JSON.stringify(payload)
-        });
-        if (!res.ok) throw new Error('Không gửi được tâm thư lên máy chủ');
-        syncMode = 'supabase';
-        return;
-      }
-      let current = loadLocalLetters();
-      try {
-        current = await readSharedLetters();
-      } catch {}
-      const next = [payload, ...current.filter((x) => x.id !== payload.id)];
-      saveLocalLetters(next);
-      try {
-        await writeSharedLetters(next);
-        syncMode = 'shared';
-      } catch {
-        syncMode = 'local';
-      }
-    }
-
-    async function deleteLetterById(id) {
-      if (USE_SUPABASE) {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/letters?id=eq.${encodeURIComponent(id)}`, {
-          method: 'DELETE',
-          headers: {
-            apikey: SUPABASE_ANON_KEY,
-            Authorization: `Bearer ${SUPABASE_ANON_KEY}`
-          }
-        });
-        if (!res.ok) throw new Error('Không xoá được tâm thư');
-        return;
-      }
-      let current = loadLocalLetters();
-      try {
-        current = await readSharedLetters();
-      } catch {}
-      const next = current.filter((x) => x.id !== id);
-      saveLocalLetters(next);
-      try {
-        await writeSharedLetters(next);
-        syncMode = 'shared';
-      } catch {
-        syncMode = 'local';
-      }
-    }
-
-    let cachedLetters = [];
-    async function renderLetters() {
-      const rawEmail = senderEmail.value.trim().toLowerCase();
-      const myHash = rawEmail ? await hashEmail(rawEmail) : '';
-
-      try {
-        cachedLetters = await fetchAllLetters();
-        if (syncMode === 'local') {
-          formNote.textContent = 'Mạng kho chung đang bận — tạm lưu trên máy này.';
-        }
-      } catch {
-        cachedLetters = loadLocalLetters();
-        syncMode = 'local';
-        formNote.textContent = 'Đang dùng bộ nhớ tạm trên máy này.';
-      }
-
-      lettersList.innerHTML = '';
-      if (!cachedLetters.length) {
-        lettersList.innerHTML = '<div class="text-center text-xs text-[#7D6060] bg-white/80 rounded-2xl p-4">Chưa có tâm thư nào, gửi lời đầu tiên nha ✨</div>';
-        return;
-      }
-
-      cachedLetters.forEach((it) => {
-        const card = document.createElement('div');
-        card.className = 'bg-[#FFFDF8] rounded-2xl p-4 border border-[#E6D4D4] shadow-sm';
-        const ownerMatch = rawEmail && (it.email_hash ? it.email_hash === myHash : it.email === rawEmail);
-        card.innerHTML = `
-          <div class="flex items-center justify-between mb-1">
-            <span class="font-bold text-[#61070A]">💌 ${String(it.name || '').replace(/</g, '&lt;')}</span>
-            ${ownerMatch ? `<button type="button" data-id="${it.id}" class="btn-del text-xs font-bold text-white bg-[#B91C1C] px-2.5 py-1 rounded-full">Xoá</button>` : ''}
-          </div>
-          <p class="text-sm whitespace-pre-line">${String(it.text || '').replace(/</g, '&lt;')}</p>
-        `;
-        lettersList.appendChild(card);
-      });
-
-      lettersList.querySelectorAll('.btn-del').forEach((b) => {
-        b.addEventListener('click', async () => {
-          b.disabled = true;
-          try {
-            await deleteLetterById(b.dataset.id);
-            formNote.textContent = 'Đã xoá tâm thư của cậu rồi nha.';
-            await renderLetters();
-          } catch (err) {
-            formNote.textContent = err.message || 'Lỗi khi xoá.';
-            b.disabled = false;
-          }
-        });
-      });
-    }
-
-    let emailTimer = null;
-    senderEmail.addEventListener('input', () => {
-      clearTimeout(emailTimer);
-      emailTimer = setTimeout(renderLetters, 180);
-    });
-
-    document.getElementById('letter-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const name = document.getElementById('sender-name').value.trim();
-      const email = senderEmail.value.trim().toLowerCase();
-      const text = document.getElementById('sender-text').value.trim();
-      if (!name || !email || !text) return;
-
-      const submitBtn = e.target.querySelector('button[type="submit"]');
-      submitBtn.disabled = true;
-      try {
-        const email_hash = await hashEmail(email);
-        const payload = {
-          id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-          name,
-          email_hash,
-          text,
-          created_at: new Date().toISOString()
-        };
-        await createLetter(payload);
-        document.getElementById('sender-text').value = '';
-        formNote.textContent = syncMode === 'local'
-          ? 'Đã lưu tạm trên máy này (kho chung không phản hồi).'
-          : 'Đã gửi tâm thư chung cho mọi người! 🎄';
-        await renderLetters();
-      } catch (err) {
-        formNote.textContent = err.message || 'Gửi thất bại.';
-      } finally {
-        submitBtn.disabled = false;
-        setTimeout(() => { formNote.textContent = ''; }, 3600);
-      }
-    });
-
     // Reset
     document.getElementById('btn-restart').addEventListener('click', () => {
       giftClicks = 0; giftDone = false;
@@ -1298,7 +1056,6 @@
       initSnow();
       renderSnow();
       renderDeck();
-      renderLetters();
     });
   </script>
 </body>
