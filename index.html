@@ -278,12 +278,18 @@
       position: relative;
       width: 100%;
       max-width: 420px;
-      height: 290px;
+      height: 320px;
       overflow: hidden;
       display: flex;
       align-items: flex-start;
       justify-content: center;
       padding-top: 24px;
+    }
+    #btn-no, #btn-yes {
+      transition: left 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  top 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.24s ease,
+                  opacity 0.25s ease;
     }
     #btn-no, #btn-yes {
       transition: transform 0.24s ease, left 0.24s ease, top 0.24s ease, opacity 0.25s ease;
@@ -588,9 +594,9 @@
       </p>
     </div>
 
-    <div class="relative z-10 mt-5 flex items-center gap-3">
+    <div class="relative z-10 mt-5 flex items-center gap-3" style="z-index: 25; pointer-events: auto;">
       <button id="btn-prev-gift" type="button" class="soft-btn w-12 h-12 rounded-full bg-white text-[#4A6B4A] font-bold text-lg shadow">◀</button>
-      <button id="btn-open-gift" type="button" class="soft-btn bg-[#6DA06F] text-white font-bold text-sm px-6 py-3 rounded-full shadow-lg">Mở hộp quà 🎀</button>
+      <button id="btn-open-gift" type="button" class="soft-btn bg-[#6DA06F] text-white font-bold text-sm px-6 py-3 rounded-full shadow-lg" style="position: relative; z-index: 30; pointer-events: auto;">Mở hộp quà 🎀</button>
       <button id="btn-next-gift" type="button" class="soft-btn w-12 h-12 rounded-full bg-white text-[#4A6B4A] font-bold text-lg shadow">▶</button>
     </div>
 
@@ -918,18 +924,17 @@
       }
     }
 
+    // Bắt click toàn cục: phát âm thanh click/pop & bắn icon cho các nút
     document.addEventListener('click', (e) => {
       const btn = e.target.closest('button, a.soft-btn');
-      if (btn) {
-        if (btn.id !== 'sound-btn' && btn.id !== 'btn-no') {
-          playClickSound();
-        }
+      if (btn && btn.id !== 'sound-btn' && btn.id !== 'btn-no') {
+        playClickSound();
         const r = btn.getBoundingClientRect();
         spawnBurst(e.clientX || r.left + r.width / 2, e.clientY || r.top + r.height / 2, 8, 52);
       }
     });
 
-    // Chuyển màn hình
+    // Chuyển màn hình mượt mà
     let currentScreen = 1;
     function goScreen(num) {
       if (num === currentScreen) return;
@@ -946,36 +951,46 @@
         newEl.classList.add('active');
       }
       currentScreen = num;
-      if (num === 2) document.getElementById('letter-scroll').scrollTop = 0;
+      if (num === 2) {
+        const ls = document.getElementById('letter-scroll');
+        if (ls) ls.scrollTop = 0;
+      }
       if (num === 4) setupPuzzle();
     }
 
-    // Đĩa CD Spotify
+    // Đĩa CD Spotify góc trên phải
     const cdBtn = document.getElementById('cd-btn');
     const spotifyModal = document.getElementById('spotify-modal');
     const spotifyInput = document.getElementById('spotify-link-input');
     const spotifyOpenLink = document.getElementById('spotify-open-link');
-    cdBtn.addEventListener('click', () => {
-      cdBtn.classList.toggle('paused');
-      spotifyModal.classList.remove('hidden');
-      spotifyModal.classList.add('flex');
-    });
-    spotifyInput.addEventListener('input', () => {
-      spotifyOpenLink.href = spotifyInput.value.trim() || 'https://open.spotify.com';
-    });
-    document.getElementById('spotify-close-btn').addEventListener('click', () => {
-      spotifyModal.classList.add('hidden');
-      spotifyModal.classList.remove('flex');
-    });
+    const spotifyCloseBtn = document.getElementById('spotify-close-btn');
+    if (cdBtn && spotifyModal) {
+      cdBtn.addEventListener('click', () => {
+        cdBtn.classList.toggle('paused');
+        spotifyModal.classList.remove('hidden');
+        spotifyModal.classList.add('flex');
+      });
+    }
+    if (spotifyInput && spotifyOpenLink) {
+      spotifyInput.addEventListener('input', () => {
+        spotifyOpenLink.href = spotifyInput.value.trim() || 'https://open.spotify.com';
+      });
+    }
+    if (spotifyCloseBtn && spotifyModal) {
+      spotifyCloseBtn.addEventListener('click', () => {
+        spotifyModal.classList.add('hidden');
+        spotifyModal.classList.remove('flex');
+      });
+    }
 
-    // Trang 1: Hộp quà 3 lần
+    // Trang 1: Hộp quà bấm 3 lần (bấm vào #gift-box hoặc con của nó đều hoạt động)
     const giftBox = document.getElementById('gift-box');
     const giftCounter = document.getElementById('gift-counter');
     const giftHint = document.getElementById('gift-hint');
     let giftClicks = 0;
     let giftDone = false;
-    giftBox.addEventListener('click', (e) => {
-      if (giftDone) return;
+    function handleGiftBoxClick(e) {
+      if (giftDone || !giftBox) return;
       giftClicks++;
       const r = giftBox.getBoundingClientRect();
       const cx = r.left + r.width / 2;
@@ -986,23 +1001,33 @@
 
       if (giftClicks < 3) {
         playBoingSound();
-        giftCounter.textContent = `Bấm vào hộp quà 3 lần để mở nhé! (${giftClicks}/3)`;
-        giftHint.textContent = giftClicks === 1 ? 'Thêm 2 cái nữa nè! ✨' : 'Sắp mở được rồi đóoo! 🎅';
+        if (giftCounter) giftCounter.textContent = `Bấm vào hộp quà 3 lần để mở nhé! (${giftClicks}/3)`;
+        if (giftHint) giftHint.textContent = giftClicks === 1 ? 'Thêm 2 cái nữa nè! ✨' : 'Sắp mở được rồi đóoo! 🎅';
         spawnBurst(e.clientX || cx, e.clientY || cy, 10, 65);
       } else {
         giftDone = true;
         playChimeSound();
-        giftCounter.textContent = 'Bấm vào hộp quà 3 lần để mở nhé! (3/3)';
-        giftHint.textContent = 'Mở quà thành công rồi! 🎉';
+        if (giftCounter) giftCounter.textContent = 'Bấm vào hộp quà 3 lần để mở nhé! (3/3)';
+        if (giftHint) giftHint.textContent = 'Mở quà thành công rồi! 🎉';
         giftBox.classList.add('gift-opened');
         spawnBurst(cx, cy, 34, 155);
         setTimeout(() => goScreen(2), 1050);
       }
-    });
+    }
+    if (giftBox) {
+      giftBox.addEventListener('click', handleGiftBoxClick);
+      giftBox.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handleGiftBoxClick(e);
+        }
+      });
+    }
 
-    document.getElementById('btn-to-3').addEventListener('click', () => goScreen(3));
+    const btnTo3 = document.getElementById('btn-to-3');
+    if (btnTo3) btnTo3.addEventListener('click', () => goScreen(3));
 
-    // Trang 3: Nút KHÔNG né 6 lần
+    // Trang 3: Nút KHÔNG né 6 lần (mượt từ lần đầu & không đè lên câu hỏi / nút DẠ CÓ)
     const stage = document.getElementById('question-stage');
     const btnYes = document.getElementById('btn-yes');
     const btnNo = document.getElementById('btn-no');
@@ -1010,28 +1035,113 @@
     const noScales = [1, 0.9, 0.82, 0.74, 0.66, 0.58, 0.4];
     const yesScales = [1, 1.07, 1.14, 1.21, 1.28, 1.35, 1.42];
 
+    function rectsOverlap(a, b) {
+      return !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom);
+    }
+
+    function getSafeNoPosition(noScale, yesScale) {
+      const stageW = stage.clientWidth;
+      const stageH = stage.clientHeight;
+      const pad = 12;
+      const topSafe = 16; // giữ khoảng cách an toàn phía trên để không chạm câu hỏi
+      const margin = 16;
+
+      // Kích thước thực tế của nút KHÔNG sau khi scale
+      const noW = btnNo.offsetWidth * noScale;
+      const noH = btnNo.offsetHeight * noScale;
+
+      // Tính bounding box của nút DẠ CÓ trong hệ tọa độ stage theo yesScale mới nhất
+      const stageRect = stage.getBoundingClientRect();
+      const yesRect = btnYes.getBoundingClientRect();
+      const currentYesScale = yesScale / (dodges > 1 ? yesScales[dodges - 1] : 1);
+      const yesCenterX = (yesRect.left + yesRect.right) / 2 - stageRect.left;
+      const yesCenterY = (yesRect.top + yesRect.bottom) / 2 - stageRect.top;
+      const yesHalfW = (yesRect.width * currentYesScale) / 2 + margin;
+      const yesHalfH = (yesRect.height * currentYesScale) / 2 + margin;
+      const yesBox = {
+        left: yesCenterX - yesHalfW,
+        right: yesCenterX + yesHalfW,
+        top: yesCenterY - yesHalfH,
+        bottom: yesCenterY + yesHalfH
+      };
+
+      const minL = pad;
+      const maxL = Math.max(minL, stageW - noW - pad);
+      const minT = Math.max(topSafe, pad);
+      const maxT = Math.max(minT, stageH - noH - pad);
+
+      // Thử ngẫu nhiên 80 lần để tìm vị trí không đè lên nút DẠ CÓ
+      for (let i = 0; i < 80; i++) {
+        const left = minL + Math.random() * (maxL - minL);
+        const top = minT + Math.random() * (maxT - minT);
+        const candidate = { left, right: left + noW, top, bottom: top + noH };
+        if (!rectsOverlap(candidate, yesBox)) {
+          return { left, top };
+        }
+      }
+
+      // Fallback: ưu tiên góc/phần dưới của #question-stage xa nút DẠ CÓ nhất
+      const corners = [
+        { left: minL, top: maxT },
+        { left: maxL, top: maxT },
+        { left: (minL + maxL) / 2, top: maxT },
+        { left: minL, top: Math.min(maxT, yesBox.bottom + 8) },
+        { left: maxL, top: Math.min(maxT, yesBox.bottom + 8) }
+      ];
+      let best = corners[0];
+      let bestDist = -1;
+      for (const c of corners) {
+        const cx = c.left + noW / 2;
+        const cy = c.top + noH / 2;
+        const dist = Math.hypot(cx - yesCenterX, cy - yesCenterY);
+        if (dist > bestDist) {
+          bestDist = dist;
+          best = c;
+        }
+      }
+      return best;
+    }
+
     btnNo.addEventListener('click', (e) => {
       e.preventDefault();
       if (dodges >= 6) return;
       playBoingSound();
       dodges++;
-      btnYes.style.transform = `scale(${yesScales[dodges]})`;
+
+      const nextYesScale = yesScales[dodges];
+      const nextNoScale = noScales[dodges];
+      btnYes.style.transform = `scale(${nextYesScale})`;
+
       if (dodges >= 6) {
         btnNo.style.opacity = '0';
         btnNo.style.pointerEvents = 'none';
         setTimeout(() => { btnNo.style.display = 'none'; }, 240);
         return;
       }
-      if (btnNo.parentElement !== stage) {
-        stage.appendChild(btnNo);
+
+      const isFirstDodge = btnNo.parentElement !== stage;
+      if (isFirstDodge) {
+        const stageRect = stage.getBoundingClientRect();
+        const noRect = btnNo.getBoundingClientRect();
+        const startLeft = noRect.left - stageRect.left;
+        const startTop = noRect.top - stageRect.top;
+
+        btnNo.style.transition = 'none';
+        btnNo.style.transformOrigin = 'top left';
         btnNo.style.position = 'absolute';
+        btnNo.style.left = `${startLeft}px`;
+        btnNo.style.top = `${startTop}px`;
+        stage.appendChild(btnNo);
+        void btnNo.offsetWidth; // ép reflow để trình duyệt nhận vị trí ban đầu
       }
-      btnNo.style.transform = `scale(${noScales[dodges]})`;
-      const pad = 12;
-      const maxL = Math.max(pad, stage.clientWidth - btnNo.offsetWidth - pad);
-      const maxT = Math.max(pad, stage.clientHeight - btnNo.offsetHeight - pad);
-      btnNo.style.left = `${Math.random() * (maxL - pad) + pad}px`;
-      btnNo.style.top = `${Math.random() * (maxT - pad) + pad}px`;
+
+      const target = getSafeNoPosition(nextNoScale, nextYesScale);
+      requestAnimationFrame(() => {
+        btnNo.style.transition = 'left 0.28s cubic-bezier(0.22, 1, 0.36, 1), top 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s ease, opacity 0.25s ease';
+        btnNo.style.transform = `scale(${nextNoScale})`;
+        btnNo.style.left = `${target.left}px`;
+        btnNo.style.top = `${target.top}px`;
+      });
     });
     btnYes.addEventListener('click', () => goScreen(4));
 
@@ -1206,24 +1316,24 @@
     document.getElementById('btn-next-gift').addEventListener('click', () => moveDeck(1));
 
     let sx = 0, dx = 0, drag = false;
-    tinderCard.addEventListener('pointerdown', (e) => { drag = true; sx = e.clientX; });
-    window.addEventListener('pointermove', (e) => {
-      if (!drag) return;
-      dx = e.clientX - sx;
-      tinderCard.style.transform = `translateX(${dx}px) rotate(${dx * 0.05}deg)`;
-    });
-    window.addEventListener('pointerup', () => {
+    function resetCardDrag() {
       if (!drag) return;
       drag = false;
       if (dx < -65) moveDeck(-1);
       else if (dx > 65) moveDeck(1);
       else tinderCard.style.transform = '';
       dx = 0;
+    }
+    tinderCard.addEventListener('pointerdown', (e) => { drag = true; sx = e.clientX; dx = 0; });
+    window.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      dx = e.clientX - sx;
+      tinderCard.style.transform = `translateX(${dx}px) rotate(${dx * 0.05}deg)`;
     });
-
-    /* =========================================
-       MODAL THẺ CÀO (SCRATCH-OFF CANVAS)
-       ========================================= */
+    window.addEventListener('pointerup', resetCardDrag);
+    window.addEventListener('pointercancel', () => { drag = false; dx = 0; tinderCard.style.transform = ''; });
+    tinderCard.addEventListener('pointerleave', () => { if (drag) { drag = false; dx = 0; tinderCard.style.transform = ''; } });
+    window.addEventListener('blur', () => { drag = false; dx = 0; tinderCard.style.transform = ''; });
     const giftModal = document.getElementById('gift-modal');
     const scratchContainer = document.getElementById('scratch-container');
     const scratchCanvas = document.getElementById('scratch-canvas');
@@ -1390,6 +1500,8 @@
     btnScratchReveal.addEventListener('click', revealScratchAll);
 
     document.getElementById('btn-open-gift').addEventListener('click', () => {
+      drag = false;
+      dx = 0;
       const g = deck[deckIdx];
       document.getElementById('modal-letter-title').textContent = `Gửi ${g.name} 💛`;
       document.getElementById('modal-letter-content').textContent = g.text;
