@@ -86,6 +86,30 @@
       will-change: transform, opacity;
     }
 
+    /* Nút bật/tắt âm thanh góc trên bên trái */
+    .sound-btn {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 70;
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      border: 2.5px solid #FFFDF8;
+      background: rgba(255, 253, 248, 0.92);
+      color: #61070A;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+    .sound-btn.muted {
+      opacity: 0.7;
+      background: rgba(229, 213, 197, 0.9);
+    }
+
     /* Đĩa CD Spotify */
     .cd-btn {
       position: fixed;
@@ -174,7 +198,7 @@
       50% { transform: translateY(-7px) rotate(5deg); }
     }
 
-    /* Nút mềm nhẹ, không zoom quá to */
+    /* Nút mềm nhẹ */
     .soft-btn {
       transition: transform 0.16s ease, opacity 0.16s ease, box-shadow 0.2s ease, background-color 0.2s ease;
       cursor: pointer;
@@ -341,23 +365,19 @@
       cursor: grab;
       transition: transform 0.25s ease;
     }
-    .lid-overlay {
+
+    /* Lớp phủ thẻ cào (Scratch-off canvas) */
+    #scratch-canvas {
       position: absolute;
       inset: 0;
+      width: 100%;
+      height: 100%;
       z-index: 20;
-      background: linear-gradient(135deg, #9B0F15 0%, #61070A 100%);
-      color: #FFFDF8;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      text-align: center;
       touch-action: none;
-      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+      cursor: crosshair;
+      transition: opacity 0.55s ease;
     }
-    .lid-overlay.open {
-      transform: translateY(-115%) rotate(-8deg);
+    #scratch-canvas.revealed {
       opacity: 0;
       pointer-events: none;
     }
@@ -366,6 +386,9 @@
 <body>
   <canvas id="snow-canvas"></canvas>
   <div id="burst-layer"></div>
+
+  <!-- Nút bật/tắt âm thanh góc trên bên trái -->
+  <button id="sound-btn" type="button" class="sound-btn soft-btn" title="Bật/tắt âm thanh" aria-label="Bật tắt âm thanh">🔊</button>
 
   <!-- Đĩa CD Spotify góc trên bên phải -->
   <button id="cd-btn" type="button" class="cd-btn soft-btn" title="Bật/tắt quay & mở Spotify" aria-label="Spotify CD"></button>
@@ -571,20 +594,35 @@
       <button id="btn-next-gift" type="button" class="soft-btn w-12 h-12 rounded-full bg-white text-[#4A6B4A] font-bold text-lg shadow">▶</button>
     </div>
 
-    <!-- Modal hộp quà vuốt nắp lên -->
-    <div id="gift-modal" class="fixed inset-0 z-[75] bg-black/45 hidden items-center justify-center p-4">
-      <div class="relative w-full max-w-[400px] max-h-[86dvh] bg-[#FFFDF8] rounded-[28px] border-2 border-[#E6DAC8] shadow-2xl flex flex-col overflow-hidden">
-        <div id="lid-overlay" class="lid-overlay">
-          <div class="text-5xl mb-2">🎁</div>
-          <h3 id="lid-title" class="font-['Baloo_2'] font-extrabold text-3xl text-[#FFF8E1] mb-2"></h3>
-          <p class="text-xs text-[#F5F2DC] font-semibold mb-4">Vuốt nắp này lên trên để mở thư ⬆️</p>
-          <button id="btn-open-lid" type="button" class="soft-btn bg-[#6DA06F] text-white font-bold text-xs px-5 py-2 rounded-full">Mở nắp ngay ✨</button>
+    <!-- Modal hộp quà THẺ CÀO (Scratch-off canvas) -->
+    <div id="gift-modal" class="fixed inset-0 z-[75] bg-black/50 hidden items-center justify-center p-4">
+      <div class="relative w-full max-w-[400px] max-h-[88dvh] bg-[#FFFDF8] rounded-[28px] border-2 border-[#E6DAC8] shadow-2xl flex flex-col overflow-hidden">
+        <!-- Thanh tiến độ cào -->
+        <div class="px-5 pt-3.5 pb-2.5 bg-[#FFF6EC] border-b border-dashed border-[#E8D5C4] flex items-center justify-between gap-3">
+          <div class="flex-1">
+            <div class="flex items-center justify-between text-[11px] font-bold text-[#61070A] mb-1">
+              <span id="scratch-status">Cào tấm che để đọc tâm thư ✨</span>
+              <span id="scratch-pct">0%</span>
+            </div>
+            <div class="w-full h-2 bg-[#EEDFD0] rounded-full overflow-hidden">
+              <div id="scratch-bar" class="h-full bg-[#6DA06F] rounded-full transition-all duration-150" style="width: 0%;"></div>
+            </div>
+          </div>
+          <button id="btn-scratch-reveal" type="button" class="soft-btn shrink-0 bg-[#61070A] text-[#FFFDF8] font-bold text-[11px] px-3 py-1.5 rounded-full shadow-sm">
+            Mở nhanh ✨
+          </button>
         </div>
-        <div class="p-6 overflow-y-auto flex-1">
-          <h4 id="modal-letter-title" class="font-['Baloo_2'] font-extrabold text-2xl text-[#61070A] text-center mb-3"></h4>
-          <div id="modal-letter-content" class="text-[0.96rem] leading-relaxed whitespace-pre-line"></div>
+
+        <!-- Vùng nội dung tâm thư + Canvas thẻ cào phủ lên -->
+        <div id="scratch-container" class="relative flex-1 min-h-[300px] overflow-hidden">
+          <div id="modal-letter-scroll" class="p-6 overflow-y-auto h-full max-h-[60dvh]">
+            <h4 id="modal-letter-title" class="font-['Baloo_2'] font-extrabold text-2xl text-[#61070A] text-center mb-3"></h4>
+            <div id="modal-letter-content" class="text-[0.96rem] leading-relaxed whitespace-pre-line"></div>
+          </div>
+          <canvas id="scratch-canvas"></canvas>
         </div>
-        <div class="p-4 border-t border-dashed border-[#E8D5C4] flex justify-between items-center">
+
+        <div class="p-4 border-t border-dashed border-[#E8D5C4] flex justify-between items-center bg-[#FFFDF8]">
           <button id="btn-back-deck" type="button" class="soft-btn text-xs font-bold text-[#7A6161] px-3 py-2">← Đổi quà</button>
           <button id="btn-to-6" type="button" class="soft-btn bg-[#6DA06F] text-white font-extrabold text-sm px-7 py-2.5 rounded-full shadow">Tiếp theo ✨</button>
         </div>
@@ -655,7 +693,174 @@
   </section>
 
   <script>
-    // Tuyết rơi canvas
+    /* =========================================
+       HỆ THỐNG ÂM THANH (Web Audio API)
+       ========================================= */
+    let audioCtx = null;
+    let soundEnabled = true;
+    let scratchSource = null;
+    let scratchGain = null;
+    let scratchFilter = null;
+    let scratchNoiseBuffer = null;
+
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        audioCtx = new AC();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playClickSound() {
+      if (!soundEnabled) return;
+      const ac = ensureAudioCtx();
+      if (!ac) return;
+      const now = ac.currentTime;
+      const osc = ac.createOscillator();
+      const gain = ac.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.exponentialRampToValueAtTime(240, now + 0.065);
+      gain.gain.setValueAtTime(0.11, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+      osc.connect(gain);
+      gain.connect(ac.destination);
+      osc.start(now);
+      osc.stop(now + 0.075);
+    }
+
+    function playBoingSound() {
+      if (!soundEnabled) return;
+      const ac = ensureAudioCtx();
+      if (!ac) return;
+      const now = ac.currentTime;
+      const osc = ac.createOscillator();
+      const gain = ac.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(340, now);
+      osc.frequency.exponentialRampToValueAtTime(170, now + 0.14);
+      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+      osc.connect(gain);
+      gain.connect(ac.destination);
+      osc.start(now);
+      osc.stop(now + 0.16);
+    }
+
+    function playErrorSound() {
+      if (!soundEnabled) return;
+      const ac = ensureAudioCtx();
+      if (!ac) return;
+      const now = ac.currentTime;
+      const osc = ac.createOscillator();
+      const gain = ac.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(185, now);
+      osc.frequency.linearRampToValueAtTime(135, now + 0.18);
+      gain.gain.setValueAtTime(0.09, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+      osc.connect(gain);
+      gain.connect(ac.destination);
+      osc.start(now);
+      osc.stop(now + 0.24);
+    }
+
+    function playChimeSound() {
+      if (!soundEnabled) return;
+      const ac = ensureAudioCtx();
+      if (!ac) return;
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((freq, i) => {
+        const now = ac.currentTime + i * 0.08;
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start(now);
+        osc.stop(now + 0.38);
+      });
+    }
+
+    function startScratchSound() {
+      if (!soundEnabled) return;
+      const ac = ensureAudioCtx();
+      if (!ac || scratchSource) return;
+
+      if (!scratchNoiseBuffer) {
+        const length = ac.sampleRate * 1.5;
+        scratchNoiseBuffer = ac.createBuffer(1, length, ac.sampleRate);
+        const data = scratchNoiseBuffer.getChannelData(0);
+        for (let i = 0; i < length; i++) {
+          data[i] = Math.random() * 2 - 1;
+        }
+      }
+
+      scratchSource = ac.createBufferSource();
+      scratchSource.buffer = scratchNoiseBuffer;
+      scratchSource.loop = true;
+
+      scratchFilter = ac.createBiquadFilter();
+      scratchFilter.type = 'bandpass';
+      scratchFilter.frequency.value = 1800;
+      scratchFilter.Q.value = 1.6;
+
+      scratchGain = ac.createGain();
+      scratchGain.gain.setValueAtTime(0.001, ac.currentTime);
+      scratchGain.gain.linearRampToValueAtTime(0.16, ac.currentTime + 0.03);
+
+      scratchSource.connect(scratchFilter);
+      scratchFilter.connect(scratchGain);
+      scratchGain.connect(ac.destination);
+      scratchSource.start();
+    }
+
+    function modulateScratchSound(speed) {
+      if (!scratchFilter || !scratchGain || !audioCtx) return;
+      const clamped = Math.min(Math.max(speed, 2), 45);
+      scratchFilter.frequency.setTargetAtTime(1250 + clamped * 45, audioCtx.currentTime, 0.03);
+      scratchGain.gain.setTargetAtTime(0.08 + (clamped / 45) * 0.12, audioCtx.currentTime, 0.03);
+    }
+
+    function stopScratchSound() {
+      if (!scratchSource) return;
+      try {
+        if (scratchGain && audioCtx) {
+          scratchGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.02);
+        }
+        const src = scratchSource;
+        scratchSource = null;
+        setTimeout(() => {
+          try { src.stop(); src.disconnect(); } catch (e) {}
+        }, 60);
+      } catch (e) {
+        scratchSource = null;
+      }
+    }
+
+    // Nút bật/tắt âm thanh
+    const soundBtn = document.getElementById('sound-btn');
+    soundBtn.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      soundBtn.textContent = soundEnabled ? '🔊' : '🔇';
+      soundBtn.classList.toggle('muted', !soundEnabled);
+      if (!soundEnabled) {
+        stopScratchSound();
+      } else {
+        playClickSound();
+      }
+    });
+
+    /* =========================================
+       TUYẾT RƠI CANVAS
+       ========================================= */
     const canvas = document.getElementById('snow-canvas');
     const ctx = canvas.getContext('2d');
     let flakes = [];
@@ -688,7 +893,7 @@
     }
     window.addEventListener('resize', initSnow);
 
-    // Bắn icon Giáng sinh
+    // Bắn icon Giáng sinh + âm thanh click cho mọi nút bấm
     const burstLayer = document.getElementById('burst-layer');
     const icons = ['❄️', '🎄', '🎁', '✨', '🔔', '🎀'];
     function spawnBurst(x, y, count = 10, spread = 65) {
@@ -716,6 +921,9 @@
     document.addEventListener('click', (e) => {
       const btn = e.target.closest('button, a.soft-btn');
       if (btn) {
+        if (btn.id !== 'sound-btn' && btn.id !== 'btn-no') {
+          playClickSound();
+        }
         const r = btn.getBoundingClientRect();
         spawnBurst(e.clientX || r.left + r.width / 2, e.clientY || r.top + r.height / 2, 8, 52);
       }
@@ -777,11 +985,13 @@
       giftBox.classList.add('gift-shake');
 
       if (giftClicks < 3) {
+        playBoingSound();
         giftCounter.textContent = `Bấm vào hộp quà 3 lần để mở nhé! (${giftClicks}/3)`;
         giftHint.textContent = giftClicks === 1 ? 'Thêm 2 cái nữa nè! ✨' : 'Sắp mở được rồi đóoo! 🎅';
         spawnBurst(e.clientX || cx, e.clientY || cy, 10, 65);
       } else {
         giftDone = true;
+        playChimeSound();
         giftCounter.textContent = 'Bấm vào hộp quà 3 lần để mở nhé! (3/3)';
         giftHint.textContent = 'Mở quà thành công rồi! 🎉';
         giftBox.classList.add('gift-opened');
@@ -803,6 +1013,7 @@
     btnNo.addEventListener('click', (e) => {
       e.preventDefault();
       if (dodges >= 6) return;
+      playBoingSound();
       dodges++;
       btnYes.style.transform = `scale(${yesScales[dodges]})`;
       if (dodges >= 6) {
@@ -858,6 +1069,7 @@
 
     function swapTiles(a, b) {
       if (a === b || solved) return;
+      playClickSound();
       [order[a], order[b]] = [order[b], order[a]];
       selected = null;
       drawTiles();
@@ -868,6 +1080,7 @@
 
     function triggerPuzzleSolved() {
       solved = true;
+      playChimeSound();
       document.getElementById('puzzle-msg').textContent = 'Khớp rồi! Đang rơi mảnh lộ số 0208...';
       const tiles = puzzleGrid.querySelectorAll('.puzzle-tile');
       tiles.forEach((t, i) => {
@@ -902,8 +1115,8 @@
 
         tile.addEventListener('click', () => {
           if (solved) return;
-          if (selected === null) { selected = idx; drawTiles(); }
-          else if (selected === idx) { selected = null; drawTiles(); }
+          if (selected === null) { playClickSound(); selected = idx; drawTiles(); }
+          else if (selected === idx) { playClickSound(); selected = null; drawTiles(); }
           else swapTiles(selected, idx);
         });
         puzzleGrid.appendChild(tile);
@@ -939,9 +1152,11 @@
         updateDots();
         if (pinInput.length === 4) {
           if (pinInput === '0208') {
+            playChimeSound();
             spawnBurst(window.innerWidth / 2, window.innerHeight / 2, 28, 140);
             setTimeout(() => goScreen(5), 550);
           } else {
+            playErrorSound();
             const dotsWrap = document.getElementById('pin-dots');
             dotsWrap.classList.remove('pin-shake');
             void dotsWrap.offsetWidth;
@@ -1006,31 +1221,191 @@
       dx = 0;
     });
 
-    // Modal nắp hộp quà
+    /* =========================================
+       MODAL THẺ CÀO (SCRATCH-OFF CANVAS)
+       ========================================= */
     const giftModal = document.getElementById('gift-modal');
-    const lidOverlay = document.getElementById('lid-overlay');
+    const scratchContainer = document.getElementById('scratch-container');
+    const scratchCanvas = document.getElementById('scratch-canvas');
+    const sCtx = scratchCanvas.getContext('2d', { willReadFrequently: true });
+    const scratchBar = document.getElementById('scratch-bar');
+    const scratchPctEl = document.getElementById('scratch-pct');
+    const scratchStatusEl = document.getElementById('scratch-status');
+    const btnScratchReveal = document.getElementById('btn-scratch-reveal');
+
+    let isScratching = false;
+    let scratchRevealed = false;
+    let lastScratchX = 0;
+    let lastScratchY = 0;
+    let moveCounter = 0;
+
+    function initScratchCover(recipientName) {
+      scratchRevealed = false;
+      scratchCanvas.classList.remove('revealed');
+      scratchBar.style.width = '0%';
+      scratchPctEl.textContent = '0%';
+      scratchStatusEl.textContent = 'Cào tấm che để đọc tâm thư ✨';
+      btnScratchReveal.classList.remove('hidden');
+
+      const rect = scratchContainer.getBoundingClientRect();
+      const w = Math.max(260, Math.round(rect.width));
+      const h = Math.max(300, Math.round(rect.height));
+      scratchCanvas.width = w;
+      scratchCanvas.height = h;
+
+      // Vẽ lớp phủ nhũ đỏ Giáng sinh sang trọng
+      sCtx.globalCompositeOperation = 'source-over';
+      const grad = sCtx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, '#9B0F15');
+      grad.addColorStop(0.5, '#C01922');
+      grad.addColorStop(1, '#61070A');
+      sCtx.fillStyle = grad;
+      sCtx.fillRect(0, 0, w, h);
+
+      // Hiệu ứng chấm lấp lánh / ngôi sao nhỏ
+      sCtx.fillStyle = 'rgba(245, 242, 220, 0.22)';
+      for (let i = 0; i < 65; i++) {
+        const px = Math.random() * w;
+        const py = Math.random() * h;
+        const pr = Math.random() * 2.2 + 0.8;
+        sCtx.beginPath();
+        sCtx.arc(px, py, pr, 0, Math.PI * 2);
+        sCtx.fill();
+      }
+
+      // Khung viền nét đứt vàng kem
+      sCtx.strokeStyle = 'rgba(255, 248, 225, 0.65)';
+      sCtx.lineWidth = 2.5;
+      sCtx.setLineDash([8, 6]);
+      sCtx.strokeRect(14, 14, w - 28, h - 28);
+      sCtx.setLineDash([]);
+
+      // Chữ hướng dẫn & tên người nhận
+      sCtx.textAlign = 'center';
+      sCtx.fillStyle = '#FFF8E1';
+      sCtx.font = 'bold 42px sans-serif';
+      sCtx.fillText('🎁', w / 2, h / 2 - 42);
+
+      sCtx.font = '800 28px "Baloo 2", sans-serif';
+      sCtx.fillText(recipientName, w / 2, h / 2 + 4);
+
+      sCtx.font = '700 14px "Quicksand", sans-serif';
+      sCtx.fillStyle = '#F5F2DC';
+      sCtx.fillText('Cào ở đây để đọc tâm thư 🎄✨', w / 2, h / 2 + 34);
+    }
+
+    function getCanvasPoint(e) {
+      const rect = scratchCanvas.getBoundingClientRect();
+      return {
+        x: (e.clientX - rect.left) * (scratchCanvas.width / rect.width),
+        y: (e.clientY - rect.top) * (scratchCanvas.height / rect.height)
+      };
+    }
+
+    function scratchAt(x, y) {
+      sCtx.globalCompositeOperation = 'destination-out';
+      sCtx.lineCap = 'round';
+      sCtx.lineJoin = 'round';
+      sCtx.lineWidth = 44;
+      sCtx.beginPath();
+      sCtx.moveTo(lastScratchX, lastScratchY);
+      sCtx.lineTo(x, y);
+      sCtx.stroke();
+
+      sCtx.beginPath();
+      sCtx.arc(x, y, 22, 0, Math.PI * 2);
+      sCtx.fill();
+
+      const dist = Math.hypot(x - lastScratchX, y - lastScratchY);
+      modulateScratchSound(dist);
+      lastScratchX = x;
+      lastScratchY = y;
+    }
+
+    function checkScratchProgress() {
+      if (scratchRevealed) return;
+      const w = scratchCanvas.width;
+      const h = scratchCanvas.height;
+      const pixels = sCtx.getImageData(0, 0, w, h).data;
+      let transparentCount = 0;
+      const step = 16; // lấy mẫu mỗi 4 pixel để mượt mà trên mobile
+      let totalSampled = 0;
+      for (let i = 3; i < pixels.length; i += 4 * step) {
+        totalSampled++;
+        if (pixels[i] < 128) transparentCount++;
+      }
+      const pct = Math.min(100, Math.round((transparentCount / totalSampled) * 100));
+      scratchBar.style.width = `${pct}%`;
+      scratchPctEl.textContent = `${pct}%`;
+
+      if (pct >= 90) {
+        revealScratchAll();
+      }
+    }
+
+    function revealScratchAll() {
+      if (scratchRevealed) return;
+      scratchRevealed = true;
+      isScratching = false;
+      stopScratchSound();
+      scratchCanvas.classList.add('revealed');
+      scratchBar.style.width = '100%';
+      scratchPctEl.textContent = '100%';
+      scratchStatusEl.textContent = 'Đã mở trọn vẹn tâm thư! 💛';
+      btnScratchReveal.classList.add('hidden');
+      playChimeSound();
+      spawnBurst(window.innerWidth / 2, window.innerHeight / 2, 24, 130);
+    }
+
+    scratchCanvas.addEventListener('pointerdown', (e) => {
+      if (scratchRevealed) return;
+      isScratching = true;
+      const p = getCanvasPoint(e);
+      lastScratchX = p.x;
+      lastScratchY = p.y;
+      scratchCanvas.setPointerCapture(e.pointerId);
+      startScratchSound();
+      scratchAt(p.x, p.y);
+    });
+
+    scratchCanvas.addEventListener('pointermove', (e) => {
+      if (!isScratching || scratchRevealed) return;
+      const p = getCanvasPoint(e);
+      scratchAt(p.x, p.y);
+      moveCounter++;
+      if (moveCounter % 5 === 0) {
+        checkScratchProgress();
+      }
+    });
+
+    function endScratch() {
+      if (!isScratching) return;
+      isScratching = false;
+      stopScratchSound();
+      checkScratchProgress();
+    }
+
+    scratchCanvas.addEventListener('pointerup', endScratch);
+    scratchCanvas.addEventListener('pointercancel', endScratch);
+    btnScratchReveal.addEventListener('click', revealScratchAll);
+
     document.getElementById('btn-open-gift').addEventListener('click', () => {
       const g = deck[deckIdx];
-      document.getElementById('lid-title').textContent = g.name;
       document.getElementById('modal-letter-title').textContent = `Gửi ${g.name} 💛`;
       document.getElementById('modal-letter-content').textContent = g.text;
-      lidOverlay.classList.remove('open');
+      document.getElementById('modal-letter-scroll').scrollTop = 0;
       giftModal.classList.remove('hidden');
       giftModal.classList.add('flex');
+      requestAnimationFrame(() => initScratchCover(g.name));
     });
-    function revealLid() {
-      lidOverlay.classList.add('open');
-      spawnBurst(window.innerWidth / 2, window.innerHeight / 2, 22, 120);
-    }
-    document.getElementById('btn-open-lid').addEventListener('click', revealLid);
-    let ly = 0;
-    lidOverlay.addEventListener('pointerdown', (e) => { ly = e.clientY; });
-    lidOverlay.addEventListener('pointerup', (e) => { if (ly - e.clientY > 40) revealLid(); });
+
     document.getElementById('btn-back-deck').addEventListener('click', () => {
+      stopScratchSound();
       giftModal.classList.add('hidden');
       giftModal.classList.remove('flex');
     });
     document.getElementById('btn-to-6').addEventListener('click', () => {
+      stopScratchSound();
       giftModal.classList.add('hidden');
       giftModal.classList.remove('flex');
       goScreen(6);
@@ -1038,6 +1413,7 @@
 
     // Reset
     document.getElementById('btn-restart').addEventListener('click', () => {
+      stopScratchSound();
       giftClicks = 0; giftDone = false;
       giftBox.classList.remove('gift-opened', 'gift-shake');
       giftCounter.textContent = 'Bấm vào hộp quà 3 lần để mở nhé! (0/3)';
